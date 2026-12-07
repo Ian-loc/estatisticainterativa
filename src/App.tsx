@@ -227,7 +227,7 @@ export function App() {
             </div>
 
             <div className="values-grid">
-              {values.map((value, index) => (
+              {values.map((_, index) => (
                 <label className="value-control" key={index}>
                   <span>Valor {index + 1}</span>
                   <input

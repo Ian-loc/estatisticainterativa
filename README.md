@@ -46,6 +46,8 @@ Verificações:
 ~~~bash
 npm test
 npm run build
+npx playwright install chromium
+npm run test:e2e
 ~~~
 
 ## Documentação
