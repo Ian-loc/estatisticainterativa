@@ -322,7 +322,6 @@ export function App() {
                   Em telas estreitas, deslize horizontalmente para explorar o gráfico.
                 </p>
               </div>
-            </div>
           </section>
 
           <aside className="results" aria-live="polite">
