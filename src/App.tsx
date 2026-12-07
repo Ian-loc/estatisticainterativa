@@ -543,7 +543,6 @@ export function App() {
                 </p>
               </div>
             </div>
-          </div>
 
           <div className="distribution-results" aria-live="polite">
             <div className="distribution-metric">
@@ -682,7 +681,6 @@ export function App() {
                   Em telas estreitas, deslize horizontalmente para explorar o gráfico.
                 </p>
             </div>
-          </div>
 
           <div className="dispersion-results" aria-live="polite">
             <div className="dispersion-metric">
@@ -878,7 +876,6 @@ export function App() {
                   Em telas estreitas, deslize horizontalmente para explorar o gráfico.
                 </p>
             </div>
-          </div>
 
           <div className="quantile-results" aria-live="polite">
             <div className="quantile-metric">
@@ -1092,7 +1089,6 @@ export function App() {
                   Em telas estreitas, deslize horizontalmente para explorar o gráfico.
                 </p>
             </div>
-          </div>
 
           <div className="distribution-variability-results" aria-live="polite">
             <div className="distribution-variability-metric">
@@ -1347,7 +1343,6 @@ export function App() {
                   Em telas estreitas, deslize horizontalmente para explorar o gráfico.
                 </p>
             </div>
-          </div>
 
           <div className="boxplot-results" aria-live="polite">
             <div className="boxplot-metric">
