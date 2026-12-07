@@ -262,7 +262,7 @@ export function App() {
               <div className="range-ends"><span>0</span><span>60</span></div>
             </div>
 
-            <div className="plot">
+            <div className="plot" role="region" aria-label="Gráfico das observações e medidas de centralidade" tabIndex={0}>
               <svg viewBox="0 0 600 126" role="img" aria-labelledby="plot-title plot-desc">
                 <title id="plot-title">Observações, média, mediana e referência</title>
                 <desc id="plot-desc">
@@ -317,6 +317,10 @@ export function App() {
                 <span><i className="line mean-line" /> Média</span>
                 <span><i className="line median-line" /> Mediana</span>
                 <span><i className="line reference-line" /> Referência</span>
+                </div>
+                <p className="chart-scroll-hint">
+                  Em telas estreitas, deslize horizontalmente para explorar o gráfico.
+                </p>
               </div>
             </div>
           </section>
@@ -463,7 +467,7 @@ export function App() {
               </div>
             </div>
 
-            <div className="distribution-plot">
+            <div className="distribution-plot" role="region" aria-label="Histograma de frequências e medidas de centralidade" tabIndex={0}>
               <svg viewBox="0 0 600 220" role="img" aria-labelledby="distribution-plot-title distribution-plot-desc">
                 <title id="distribution-plot-title">Distribuição de frequências, média e mediana</title>
                 <desc id="distribution-plot-desc">
@@ -527,12 +531,16 @@ export function App() {
                     strokeWidth="3"
                   />
                 )}
-                <text x="50" y="210" fontSize="11" fill="#71808a">Valor</text>
+                <text x="300" y="210" textAnchor="middle" fontSize="11" fill="#71808a">Valor</text>
               </svg>
               <div className="legend">
                 <span><i className="bar-key" /> Frequência</span>
                 <span><i className="line mean-line" /> Média</span>
                 <span><i className="line median-line" /> Mediana</span>
+                </div>
+                <p className="chart-scroll-hint">
+                  Em telas estreitas, deslize horizontalmente para explorar o gráfico.
+                </p>
               </div>
             </div>
           </div>
@@ -576,7 +584,7 @@ export function App() {
             quadrados e extraímos a raiz quadrada.
           </p>
 
-          <div className="dispersion-plot">
+          <div className="dispersion-plot" role="region" aria-label="Gráfico de observações e faixa do desvio padrão" tabIndex={0}>
             <svg viewBox="0 0 600 224" role="img" aria-labelledby="dispersion-plot-title dispersion-plot-desc">
               <title id="dispersion-plot-title">Observações, média e faixa de um desvio padrão</title>
               <desc id="dispersion-plot-desc">
@@ -669,6 +677,10 @@ export function App() {
               <span><i className="dot above-mean-key" /> Acima da média</span>
               <span><i className="dot equal-mean-key" /> Igual à média</span>
               <span><i className="sd-range-key" /> Faixa média ± 1 DP</span>
+                </div>
+                <p className="chart-scroll-hint">
+                  Em telas estreitas, deslize horizontalmente para explorar o gráfico.
+                </p>
             </div>
           </div>
 
@@ -728,7 +740,7 @@ export function App() {
             acompanhe o que muda em cada medida.
           </p>
 
-          <div className="quantile-plot">
+          <div className="quantile-plot" role="region" aria-label="Comparação gráfica entre desvio padrão e quartis" tabIndex={0}>
             <svg viewBox="0 0 600 270" role="img" aria-labelledby="quantile-plot-title quantile-plot-desc">
               <title id="quantile-plot-title">Comparação entre desvio padrão e quartis</title>
               <desc id="quantile-plot-desc">
@@ -861,6 +873,10 @@ export function App() {
               <span><i className="sd-range-key" /> Média ± 1 DP</span>
               <span><i className="iqr-range-key" /> Q1 a Q3</span>
               <span><i className="median-key" /> Mediana</span>
+                </div>
+                <p className="chart-scroll-hint">
+                  Em telas estreitas, deslize horizontalmente para explorar o gráfico.
+                </p>
             </div>
           </div>
 
@@ -915,7 +931,7 @@ export function App() {
             padrão, primeiro quartil e terceiro quartil.
           </p>
 
-          <div className="distribution-variability-plot">
+          <div className="distribution-variability-plot" role="region" aria-label="Histograma, desvio padrão e quartis da distribuição" tabIndex={0}>
             <svg viewBox="0 0 600 270" role="img" aria-labelledby="distribution-variability-plot-title distribution-variability-plot-desc">
               <title id="distribution-variability-plot-title">Histograma com desvio padrão e quartis</title>
               <desc id="distribution-variability-plot-desc">
@@ -996,9 +1012,17 @@ export function App() {
                     strokeLinecap="round"
                   />
                   <text
-                    x={frequencyVariabilityXPosition(distributionMean, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                    x={
+                      frequencyVariabilityXPosition(distributionMean, distributionVariabilityDomainMin, distributionVariabilityDomainMax) > 470
+                        ? frequencyVariabilityXPosition(distributionMean, distributionVariabilityDomainMin, distributionVariabilityDomainMax) - 10
+                        : frequencyVariabilityXPosition(distributionMean, distributionVariabilityDomainMin, distributionVariabilityDomainMax) + 10
+                    }
                     y="174"
-                    textAnchor="middle"
+                    textAnchor={
+                      frequencyVariabilityXPosition(distributionMean, distributionVariabilityDomainMin, distributionVariabilityDomainMax) > 470
+                        ? "end"
+                        : "start"
+                    }
                     fontSize="10"
                     fill="#244e68"
                   >
@@ -1063,6 +1087,10 @@ export function App() {
               <span><i className="sd-range-key" /> Média ± 1 DP</span>
               <span><i className="iqr-range-key" /> Q1 a Q3</span>
               <span><i className="median-key" /> Mediana</span>
+                </div>
+                <p className="chart-scroll-hint">
+                  Em telas estreitas, deslize horizontalmente para explorar o gráfico.
+                </p>
             </div>
           </div>
 
@@ -1138,7 +1166,7 @@ export function App() {
             histograma da etapa 3 e observe como o diagrama se reorganiza.
           </p>
 
-          <div className="boxplot-plot">
+          <div className="boxplot-plot" role="region" aria-label="Diagrama de caixa associado ao histograma" tabIndex={0}>
             <svg viewBox="0 0 600 280" role="img" aria-labelledby="boxplot-plot-title boxplot-plot-desc">
               <title id="boxplot-plot-title">Diagrama de caixa associado ao histograma</title>
               <desc id="boxplot-plot-desc">
@@ -1314,6 +1342,10 @@ export function App() {
               <span><i className="median-key" /> Mediana</span>
               <span><i className="whisker-key" /> Bigodes</span>
               <span><i className="outlier-key" /> Valores atípicos</span>
+                </div>
+                <p className="chart-scroll-hint">
+                  Em telas estreitas, deslize horizontalmente para explorar o gráfico.
+                </p>
             </div>
           </div>
 

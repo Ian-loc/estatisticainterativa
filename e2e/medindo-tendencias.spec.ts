@@ -67,12 +67,32 @@ test("mantém distintos os rótulos do boxplot quando Q1, mediana e Q3 coincidem
   expect(new Set(positions).size).toBe(3);
 });
 
-test("não cria rolagem horizontal em telas móveis e desktop", async ({ page }) => {
-  for (const width of [375, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
-    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-    expect(scrollWidth).toBeLessThanOrEqual(width);
+test("não cria rolagem horizontal na página e mantém gráficos exploráveis em telas estreitas", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(scrollWidth).toBeLessThanOrEqual(375);
+
+  const chartSelectors = [
+    ".plot",
+    ".distribution-plot",
+    ".dispersion-plot",
+    ".quantile-plot",
+    ".distribution-variability-plot",
+    ".boxplot-plot",
+  ];
+  for (const selector of chartSelectors) {
+    const dimensions = await page.locator(selector).evaluate((element) => ({
+      overflowX: getComputedStyle(element).overflowX,
+      clientWidth: element.clientWidth,
+      scrollWidth: element.scrollWidth,
+    }));
+    expect(dimensions.overflowX).toBe("auto");
+    expect(dimensions.scrollWidth).toBeGreaterThan(dimensions.clientWidth);
   }
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const desktopScrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(desktopScrollWidth).toBeLessThanOrEqual(1280);
 });
 
 test("oferece nomes acessíveis para controles e descrições para gráficos", async ({ page }) => {
@@ -99,6 +119,13 @@ test("oferece nomes acessíveis para controles e descrições para gráficos", a
 });
 
 
+test("destaca o valor extremo na cauda direita do boxplot", async ({ page }) => {
+  await page.getByRole("button", { name: "Cauda à direita" }).click();
+  const outlierMetric = page.locator(".boxplot-results .boxplot-metric").nth(8);
+  await expect(outlierMetric.locator("strong")).toHaveText("1");
+  await expect(outlierMetric.locator("small")).toHaveText("9 (n=1)");
+});
+
 test("gera capturas para inspeção visual em desktop e mobile", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
@@ -124,6 +151,20 @@ test("gera capturas para inspeção visual em desktop e mobile", async ({ page }
       animations: "disabled",
     });
   }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.screenshot({
+    path: testInfo.outputPath("mobile-overview.png"),
+    fullPage: false,
+    animations: "disabled",
+  });
+  await page.getByRole("button", { name: "Cauda à direita" }).click();
+  await page.locator(".boxplot").scrollIntoViewIfNeeded();
+  await page.locator(".boxplot").screenshot({
+    path: testInfo.outputPath("desktop-boxplot-right-tail.png"),
+    animations: "disabled",
+  });
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
