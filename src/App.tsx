@@ -46,8 +46,18 @@ function frequencyVariabilityXPosition(value: number, domainMin: number, domainM
 
 export function App() {
   const [values, setValues] = useState(initialValues);
+  const [valueDrafts, setValueDrafts] = useState(initialValues.map(String));
   const [reference, setReference] = useState(12);
   const [frequencies, setFrequencies] = useState(symmetricFrequencies);
+  const [frequencyDrafts, setFrequencyDrafts] = useState(symmetricFrequencies.map(String));
+  const selectedFrequencyPreset =
+    frequencies.every((frequency, index) => frequency === symmetricFrequencies[index])
+      ? "symmetric"
+      : frequencies.every((frequency, index) => frequency === rightSkewedFrequencies[index])
+        ? "right"
+        : frequencies.every((frequency, index) => frequency === leftSkewedFrequencies[index])
+          ? "left"
+          : null;
   const mean = arithmeticMean(values);
   const medianValue = median(values);
   const quartileValues = quartilesByNearestRank(values);
@@ -141,8 +151,39 @@ export function App() {
     );
   }
 
+  function updateValueDraft(index: number, rawValue: string) {
+    setValueDrafts((current) =>
+      current.map((draft, i) => (i === index ? rawValue : draft)),
+    );
+    if (rawValue.trim() === "") return;
+    const parsed = Number(rawValue);
+    if (Number.isFinite(parsed)) updateValue(index, parsed);
+  }
+
+  function commitValueDraft(index: number) {
+    setValueDrafts((current) =>
+      current.map((draft, i) => (i === index ? String(values[i]) : draft)),
+    );
+  }
+
+  function updateFrequencyDraft(index: number, rawValue: string) {
+    setFrequencyDrafts((current) =>
+      current.map((draft, i) => (i === index ? rawValue : draft)),
+    );
+    if (rawValue.trim() === "") return;
+    const parsed = Number(rawValue);
+    if (Number.isFinite(parsed)) updateFrequency(index, parsed);
+  }
+
+  function commitFrequencyDraft(index: number) {
+    setFrequencyDrafts((current) =>
+      current.map((draft, i) => (i === index ? String(frequencies[i]) : draft)),
+    );
+  }
+
   function applyFrequencies(nextFrequencies: number[]) {
     setFrequencies(nextFrequencies);
+    setFrequencyDrafts(nextFrequencies.map(String));
   }
 
   return (
@@ -194,10 +235,11 @@ export function App() {
                     min="0"
                     max="60"
                     step="0.5"
-                    value={value}
+                    value={valueDrafts[index]}
                     onChange={(event) =>
-                      updateValue(index, event.currentTarget.valueAsNumber)
+                      updateValueDraft(index, event.currentTarget.value)
                     }
+                    onBlur={() => commitValueDraft(index)}
                   />
                 </label>
               ))}
@@ -362,13 +404,25 @@ export function App() {
           </p>
 
           <div className="preset-buttons" role="group" aria-label="Exemplos de distribuição">
-            <button type="button" onClick={() => applyFrequencies(symmetricFrequencies)}>
+            <button
+              type="button"
+              aria-pressed={selectedFrequencyPreset === "symmetric"}
+              onClick={() => applyFrequencies(symmetricFrequencies)}
+            >
               Simétrica
             </button>
-            <button type="button" onClick={() => applyFrequencies(rightSkewedFrequencies)}>
+            <button
+              type="button"
+              aria-pressed={selectedFrequencyPreset === "right"}
+              onClick={() => applyFrequencies(rightSkewedFrequencies)}
+            >
               Cauda à direita
             </button>
-            <button type="button" onClick={() => applyFrequencies(leftSkewedFrequencies)}>
+            <button
+              type="button"
+              aria-pressed={selectedFrequencyPreset === "left"}
+              onClick={() => applyFrequencies(leftSkewedFrequencies)}
+            >
               Cauda à esquerda
             </button>
           </div>
@@ -396,10 +450,11 @@ export function App() {
                         min="0"
                         max="30"
                         step="1"
-                        value={frequencies[index]}
+                        value={frequencyDrafts[index]}
                         onChange={(event) =>
-                          updateFrequency(index, event.currentTarget.valueAsNumber)
+                          updateFrequencyDraft(index, event.currentTarget.value)
                         }
+                        onBlur={() => commitFrequencyDraft(index)}
                       />
                       <small>{format(relativeFrequency)}%</small>
                     </label>
@@ -1160,7 +1215,14 @@ export function App() {
                   ))}
                   <text
                     x={frequencyVariabilityXPosition(distributionBoxplot.q1, 1, 9)}
-                    y="103"
+                    y={
+                      distributionBoxplot.q1 === distributionBoxplot.median &&
+                      distributionBoxplot.median === distributionBoxplot.q3
+                        ? 91
+                        : distributionBoxplot.q1 === distributionBoxplot.median
+                          ? 94
+                          : 103
+                    }
                     textAnchor="middle"
                     fontSize="11"
                     fill="#2d795b"
@@ -1169,7 +1231,15 @@ export function App() {
                   </text>
                   <text
                     x={frequencyVariabilityXPosition(distributionBoxplot.median, 1, 9)}
-                    y="103"
+                    y={
+                      distributionBoxplot.q1 === distributionBoxplot.median &&
+                      distributionBoxplot.median === distributionBoxplot.q3
+                        ? 106
+                        : distributionBoxplot.q1 === distributionBoxplot.median ||
+                            distributionBoxplot.median === distributionBoxplot.q3
+                          ? 112
+                          : 103
+                    }
                     textAnchor="middle"
                     fontSize="11"
                     fill="#c45b8c"
@@ -1178,7 +1248,14 @@ export function App() {
                   </text>
                   <text
                     x={frequencyVariabilityXPosition(distributionBoxplot.q3, 1, 9)}
-                    y="103"
+                    y={
+                      distributionBoxplot.q1 === distributionBoxplot.median &&
+                      distributionBoxplot.median === distributionBoxplot.q3
+                        ? 121
+                        : distributionBoxplot.median === distributionBoxplot.q3
+                          ? 94
+                          : 103
+                    }
                     textAnchor="middle"
                     fontSize="11"
                     fill="#2d795b"

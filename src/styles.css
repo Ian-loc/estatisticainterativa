@@ -79,6 +79,7 @@ a:hover { color: #163f53; }
 .preset-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
 .preset-buttons button { border: 1px solid #cbdcd2; border-radius: 8px; padding: 9px 13px; color: #315c47; background: #fff; font: inherit; font-size: .84rem; font-weight: 700; cursor: pointer; }
 .preset-buttons button:hover { background: #edf4ef; }
+.preset-buttons button[aria-pressed="true"] { border-color: #47745f; color: #234d3a; background: #e3efe7; box-shadow: inset 0 0 0 1px #47745f; }
 .distribution-workspace { display: grid; grid-template-columns: minmax(260px, .9fr) minmax(0, 1.3fr); gap: 16px; align-items: start; }
 .frequency-controls { min-width: 0; }
 .frequency-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 14px; border: 1px solid #dce5e1; border-radius: 12px; background: #fff; }

@@ -1,0 +1,99 @@
+import { expect, test } from "@playwright/test";
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+});
+
+test("apresenta as sete atividades e identifica os dados como simulados", async ({ page }) => {
+  await expect(page.getByRole("heading", { level: 1, name: "Estatística Interativa" })).toBeVisible();
+  const activities = [
+    "Etapa 1 · Buscando o valor da média",
+    "Etapa 2 · A média e a mediana",
+    "Etapa 3 · A média e a mediana de uma distribuição",
+    "Etapa 4 · O desvio padrão",
+    "Etapa 5 · O desvio padrão e os quartis",
+    "Etapa 6 · O desvio padrão e os quartis de uma distribuição",
+    "Etapa 7 · Diagrama de caixa (boxplot)",
+  ];
+  for (const activity of activities) {
+    await expect(page.getByText(activity, { exact: true })).toBeVisible();
+  }
+  await expect(page.getByText("Dados simulados", { exact: true })).toBeVisible();
+});
+
+test("permite limpar e substituir uma observação sem perder o controle do campo", async ({ page }) => {
+  const input = page.locator(".values-grid").getByLabel("Valor 15");
+  await input.focus();
+  await input.press("Control+A");
+  await input.press("Backspace");
+  await expect(input).toHaveValue("");
+  await input.pressSequentially("60");
+  await expect(input).toHaveValue("60");
+  await expect(page.locator(".results .metric strong").nth(1)).toHaveText("16,53");
+});
+
+test("identifica o preset ativo e recalcula a distribuição após edição manual", async ({ page }) => {
+  const symmetric = page.getByRole("button", { name: "Simétrica" });
+  const right = page.getByRole("button", { name: "Cauda à direita" });
+  await expect(symmetric).toHaveAttribute("aria-pressed", "true");
+  await right.click();
+  await expect(right).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".distribution-results .distribution-metric strong").nth(0)).toHaveText("2,7");
+
+  const frequency = page.locator(".frequency-grid").getByLabel("Valor 9");
+  await frequency.focus();
+  await frequency.press("Control+A");
+  await frequency.press("Backspace");
+  await frequency.pressSequentially("10");
+  await expect(frequency).toHaveValue("10");
+  await expect(page.locator(".distribution-results .distribution-metric strong").nth(0)).toHaveText("3,52");
+  await expect(page.locator(".distribution-results .distribution-metric strong").nth(2)).toHaveText("69");
+  await expect(right).toHaveAttribute("aria-pressed", "false");
+});
+
+test("mantém distintos os rótulos do boxplot quando Q1, mediana e Q3 coincidem", async ({ page }) => {
+  const grid = page.locator(".frequency-grid");
+  for (const value of [1, 2, 3, 4, 6, 7, 8, 9]) {
+    await grid.getByLabel(`Valor ${value}`).fill("0");
+  }
+  await grid.getByLabel("Valor 5").fill("30");
+
+  const positions = await page.locator(".boxplot-plot svg text").evaluateAll((nodes) =>
+    nodes
+      .filter((node) => ["Q1", "Mediana", "Q3"].includes(node.textContent?.trim() ?? ""))
+      .map((node) => node.getAttribute("y")),
+  );
+  expect(positions).toHaveLength(3);
+  expect(new Set(positions).size).toBe(3);
+});
+
+test("não cria rolagem horizontal em telas móveis e desktop", async ({ page }) => {
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(scrollWidth).toBeLessThanOrEqual(width);
+  }
+});
+
+test("oferece nomes acessíveis para controles e descrições para gráficos", async ({ page }) => {
+  const unnamedControls = await page.locator("input, button").evaluateAll((elements) =>
+    elements.filter((element) => {
+      const hasAriaName = Boolean(
+        element.getAttribute("aria-label") || element.getAttribute("aria-labelledby"),
+      );
+      const hasLabel = element instanceof HTMLInputElement && Boolean(element.labels?.length);
+      const hasButtonText = element.tagName === "BUTTON" && Boolean(element.textContent?.trim());
+      return !hasAriaName && !hasLabel && !hasButtonText;
+    }).length,
+  );
+  expect(unnamedControls).toBe(0);
+
+  const unlabeledCharts = await page.locator("svg").evaluateAll((charts) =>
+    charts.filter(
+      (chart) =>
+        chart.getAttribute("role") !== "img" ||
+        !chart.getAttribute("aria-labelledby"),
+    ).length,
+  );
+  expect(unlabeledCharts).toBe(0);
+});
