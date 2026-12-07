@@ -152,13 +152,6 @@ test("gera capturas para inspeção visual em desktop e mobile", async ({ page }
     });
   }
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  await page.screenshot({
-    path: testInfo.outputPath("mobile-overview.png"),
-    fullPage: false,
-    animations: "disabled",
-  });
   await page.getByRole("button", { name: "Cauda à direita" }).click();
   await page.locator(".boxplot").scrollIntoViewIfNeeded();
   await page.locator(".boxplot").screenshot({
@@ -184,4 +177,13 @@ test("gera capturas para inspeção visual em desktop e mobile", async ({ page }
       animations: "disabled",
     });
   }
+  await page.getByRole("button", { name: "Cauda à direita" }).click();
+  const mobileBoxplotPlot = page.locator(".boxplot-plot");
+  await mobileBoxplotPlot.evaluate((element) => {
+    element.scrollLeft = element.scrollWidth;
+  });
+  await mobileBoxplotPlot.screenshot({
+    path: testInfo.outputPath("mobile-boxplot-right-tail.png"),
+    animations: "disabled",
+  });
 });
