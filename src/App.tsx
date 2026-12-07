@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   arithmeticMean,
   median,
+  quartilesByNearestRank,
   standardDeviation,
   sumOfSignedDeviations,
   sumSquaredDeviations,
@@ -40,6 +41,10 @@ export function App() {
   const [frequencies, setFrequencies] = useState(symmetricFrequencies);
   const mean = arithmeticMean(values);
   const medianValue = median(values);
+  const quartileValues = quartilesByNearestRank(values);
+  const firstQuartile = quartileValues.q1;
+  const thirdQuartile = quartileValues.q3;
+  const interquartileRange = thirdQuartile - firstQuartile;
   const squaredDeviationSum = sumSquaredDeviations(values);
   const varianceValue = variance(values);
   const standardDeviationValue = standardDeviation(values);
@@ -614,12 +619,199 @@ export function App() {
           </p>
         </section>
 
+        <section className="quantiles" aria-labelledby="quantiles-title">
+          <p className="eyebrow">Etapa 5 · O desvio padrão e os quartis</p>
+          <h3 id="quantiles-title">
+            Qual medida é mais sensível a uma observação extrema?
+          </h3>
+          <p className="quantiles-intro">
+            Compare a faixa média ± 1 desvio padrão com a faixa entre o primeiro
+            e o terceiro quartis. Altere uma observação distante das demais e
+            acompanhe o que muda em cada medida.
+          </p>
+
+          <div className="quantile-plot">
+            <svg viewBox="0 0 600 250" role="img" aria-labelledby="quantile-plot-title quantile-plot-desc">
+              <title id="quantile-plot-title">Comparação entre desvio padrão e quartis</title>
+              <desc id="quantile-plot-desc">
+                Os círculos representam as observações. A linha vertical azul
+                marca a média. A barra branca representa a faixa média mais ou
+                menos um desvio padrão. A barra verde representa o intervalo
+                entre Q1 e Q3, e o círculo rosa marca a mediana.
+              </desc>
+              <line x1="40" y1="210" x2="560" y2="210" stroke="#aab6bf" strokeWidth="1.5" />
+              {values.map((value, index) => (
+                <circle
+                  key={index}
+                  cx={dispersionXPosition(value, dispersionDomainMin, dispersionDomainMax)}
+                  cy={28 + (index % 5) * 16}
+                  r="5.5"
+                  fill="#527d91"
+                  stroke="#fff"
+                  strokeWidth="1.5"
+                >
+                  <title>{"Observação " + (index + 1) + ": " + format(value)}</title>
+                </circle>
+              ))}
+              <line
+                x1={dispersionXPosition(mean, dispersionDomainMin, dispersionDomainMax)}
+                y1="16"
+                x2={dispersionXPosition(mean, dispersionDomainMin, dispersionDomainMax)}
+                y2="190"
+                stroke="#244e68"
+                strokeWidth="2.5"
+              />
+              <text
+                x={dispersionXPosition(mean, dispersionDomainMin, dispersionDomainMax)}
+                y="13"
+                textAnchor="middle"
+                fontSize="12"
+                fontWeight="700"
+                fill="#244e68"
+              >
+                Média
+              </text>
+              <text
+                x="300"
+                y="126"
+                textAnchor="middle"
+                fontSize="11"
+                fill="#244e68"
+              >
+                Média ± 1 DP
+              </text>
+              <line
+                x1={dispersionXPosition(standardDeviationLower, dispersionDomainMin, dispersionDomainMax)}
+                y1="140"
+                x2={dispersionXPosition(standardDeviationUpper, dispersionDomainMin, dispersionDomainMax)}
+                y2="140"
+                stroke="#244e68"
+                strokeWidth="10"
+                strokeLinecap="round"
+              />
+              <line
+                x1={dispersionXPosition(standardDeviationLower, dispersionDomainMin, dispersionDomainMax)}
+                y1="140"
+                x2={dispersionXPosition(standardDeviationUpper, dispersionDomainMin, dispersionDomainMax)}
+                y2="140"
+                stroke="#fff"
+                strokeWidth="6"
+                strokeLinecap="round"
+              />
+              <line
+                x1={dispersionXPosition(firstQuartile, dispersionDomainMin, dispersionDomainMax)}
+                y1="178"
+                x2={dispersionXPosition(thirdQuartile, dispersionDomainMin, dispersionDomainMax)}
+                y2="178"
+                stroke="#2d795b"
+                strokeWidth="10"
+                strokeLinecap="round"
+              />
+              <line
+                x1={dispersionXPosition(firstQuartile, dispersionDomainMin, dispersionDomainMax)}
+                y1="178"
+                x2={dispersionXPosition(thirdQuartile, dispersionDomainMin, dispersionDomainMax)}
+                y2="178"
+                stroke="#fff"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
+              <line
+                x1={dispersionXPosition(firstQuartile, dispersionDomainMin, dispersionDomainMax)}
+                y1="166"
+                x2={dispersionXPosition(firstQuartile, dispersionDomainMin, dispersionDomainMax)}
+                y2="190"
+                stroke="#2d795b"
+                strokeWidth="2"
+              />
+              <line
+                x1={dispersionXPosition(thirdQuartile, dispersionDomainMin, dispersionDomainMax)}
+                y1="166"
+                x2={dispersionXPosition(thirdQuartile, dispersionDomainMin, dispersionDomainMax)}
+                y2="190"
+                stroke="#2d795b"
+                strokeWidth="2"
+              />
+              <circle
+                cx={dispersionXPosition(medianValue, dispersionDomainMin, dispersionDomainMax)}
+                cy="178"
+                r="7"
+                fill="#c45b8c"
+                stroke="#fff"
+                strokeWidth="2"
+              >
+                <title>{"Mediana: " + format(medianValue)}</title>
+              </circle>
+              <text
+                x="300"
+                y="202"
+                textAnchor="middle"
+                fontSize="11"
+                fill="#2d795b"
+              >
+                Q1 — Q3
+              </text>
+              <text x="40" y="235" fontSize="12" fill="#5d6b75">{format(dispersionDomainMin)}</text>
+              <text x="300" y="235" textAnchor="middle" fontSize="12" fill="#5d6b75">
+                {format((dispersionDomainMin + dispersionDomainMax) / 2)}
+              </text>
+              <text x="560" y="235" textAnchor="end" fontSize="12" fill="#5d6b75">{format(dispersionDomainMax)}</text>
+            </svg>
+            <div className="legend">
+              <span><i className="dot" /> Observações</span>
+              <span><i className="line mean-line" /> Média</span>
+              <span><i className="sd-range-key" /> Média ± 1 DP</span>
+              <span><i className="iqr-range-key" /> Q1 a Q3</span>
+              <span><i className="median-key" /> Mediana</span>
+            </div>
+          </div>
+
+          <div className="quantile-results" aria-live="polite">
+            <div className="quantile-metric">
+              <span>Desvio padrão</span>
+              <strong>{format(standardDeviationValue)}</strong>
+            </div>
+            <div className="quantile-metric">
+              <span>Primeiro quartil (Q1)</span>
+              <strong>{format(firstQuartile)}</strong>
+            </div>
+            <div className="quantile-metric">
+              <span>Mediana</span>
+              <strong>{format(medianValue)}</strong>
+            </div>
+            <div className="quantile-metric">
+              <span>Terceiro quartil (Q3)</span>
+              <strong>{format(thirdQuartile)}</strong>
+            </div>
+            <div className="quantile-metric">
+              <span>Intervalo interquartil (Q3 − Q1)</span>
+              <strong>{format(interquartileRange)}</strong>
+            </div>
+          </div>
+
+          <p className="quantiles-feedback">
+            O desvio padrão é influenciado pela magnitude de todos os desvios,
+            elevados ao quadrado. Os quartis dependem das posições na amostra
+            ordenada e podem permanecer estáveis quando um valor extremo muda
+            sem alterar essas posições.
+          </p>
+          <p className="formula">
+            Intervalo interquartil = Q3 − Q1. Para esta amostra de 15
+            observações, Q1 é a quarta menor observação e Q3 é a quarta maior.
+          </p>
+          <p className="quantiles-note">
+            Existem diferentes convenções para calcular quartis. Esta
+            implementação preserva a regra de posição descrita no Programa 5
+            para n = 15; não usa interpolação entre observações.
+          </p>
+        </section>
+
       </section>
 
       <footer className="footer">
         <p>
           Referência pedagógica: Dr. Thiago F. Rangel, Curso de Estatística para
-          Pesquisa Científica, aula Medindo Tendências, Programas 1, 2, 3 e 4.
+          Pesquisa Científica, aula Medindo Tendências, Programas 1, 2, 3, 4 e 5.
           {" "}<a href="https://estat.bio.br/descrip.html" target="_blank" rel="noreferrer">
             Consultar a aula original
           </a>.

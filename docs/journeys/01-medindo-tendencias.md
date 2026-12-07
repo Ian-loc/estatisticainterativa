@@ -2,11 +2,11 @@
 
 **Referência:** Thiago F. Rangel, Curso de Estatística para Pesquisa Científica, aula Medindo Tendências.  
 **Fonte:** https://estat.bio.br/descrip.html  
-**Estado:** quatro explorações implementadas; validação pedagógica humana pendente.
+**Estado:** cinco explorações implementadas; validação pedagógica humana pendente.
 
 ## Escopo da jornada
 
-A aula original organiza a investigação em medidas de centralidade, medidas de variabilidade e representação gráfica. Esta entrega cobre três explorações de centralidade e uma de variabilidade. Quantis e boxplot permanecem como etapas posteriores.
+A aula original organiza a investigação em medidas de centralidade, medidas de variabilidade e representação gráfica. Esta entrega cobre três explorações de centralidade e duas de variabilidade: desvio padrão e comparação com quartis. A análise de desvio padrão e quantis em distribuições de frequências e o boxplot permanecem como etapas posteriores.
 
 ## Etapa 1 — Buscando o valor da média
 
@@ -117,6 +117,38 @@ A descrição do Programa 4 determina dividir a soma dos quadrados pelo número 
 
 O desvio padrão retorna à unidade original da variável, enquanto a variância fica na unidade ao quadrado. Como as diferenças são elevadas ao quadrado, observações extremas têm influência ampliada sobre a medida. A faixa média ± 1 desvio padrão é uma representação descritiva; não é intervalo de confiança e não garante uma proporção fixa de observações para qualquer distribuição.
 
+## Etapa 5 — O desvio padrão e os quartis
+
+### Pergunta
+
+Qual medida é mais sensível a uma observação extrema: o desvio padrão ou os quartis?
+
+### Objetivo
+
+Comparar uma medida de dispersão baseada nos desvios quadráticos com medidas de posição determinadas pela ordenação das observações.
+
+### Exploração
+
+O estudante continua a editar as mesmas 15 observações. A aplicação apresenta a faixa média ± 1 desvio padrão, os quartis inferior e superior e a mediana em uma escala comum. A alteração de uma observação extrema permite observar se o desvio padrão se desloca mais do que os quartis.
+
+### Convenção de cálculo
+
+Para n = 15, a regra descrita no Programa 5 define:
+
+- Q1: quarta menor observação da amostra ordenada.
+- Q3: quarta maior observação da amostra ordenada.
+- Mediana: observação central, na oitava posição.
+
+O intervalo interquartil é:
+
+IQR = Q3 − Q1
+
+A implementação usa essa regra de posição, sem interpolação entre valores.
+
+### Interpretação e limites
+
+O desvio padrão utiliza a magnitude de todos os desvios em relação à média e eleva essas diferenças ao quadrado. Os quartis dependem das posições dos valores ordenados e podem permanecer estáveis quando uma observação extrema muda sem alterar as posições que definem Q1 e Q3. Diferentes métodos de cálculo de quartis podem produzir resultados distintos; por isso, a convenção adotada é explicitada.
+
 ## Critérios de aceitação
 
 - Alterar uma frequência atualiza média ponderada, mediana e total de observações.
@@ -129,6 +161,9 @@ O desvio padrão retorna à unidade original da variável, enquanto a variância
 - A variância e o desvio padrão usam divisor n, conforme o Programa 4.
 - O gráfico distingue observações acima e abaixo da média e representa a faixa média ± 1 desvio padrão.
 - A faixa é identificada como descritiva, sem ser confundida com intervalo de confiança.
+- Para n = 15, Q1 corresponde à quarta menor observação e Q3 à quarta maior, sem interpolação.
+- O intervalo interquartil é calculado como Q3 − Q1.
+- A visualização distingue a faixa média ± 1 desvio padrão, o intervalo Q1–Q3 e a mediana.
 - As entradas podem ser operadas por teclado.
 
 ## Dados
@@ -141,4 +176,4 @@ A comparação entre média e mediana pode ajudar a perceber a influência de va
 
 ## Adaptação e procedência
 
-A Etapa 1 adapta o conceito de média como ponto de equilíbrio descrito no Programa 1. A Etapa 2 adapta a comparação entre média e mediana e a manipulação de 15 observações descritas no Programa 2. A Etapa 3 adapta o objetivo do Programa 3, que investiga como o formato da distribuição altera média e mediana. A Etapa 4 adapta o Programa 4, que apresenta a soma dos quadrados dos desvios, divide pelo número de observações e extrai a raiz quadrada para obter o desvio padrão. Código, dados iniciais, controles, visualização e textos da interface são implementação independente deste repositório; não são reutilizados executáveis, código ou imagens originais.
+A Etapa 1 adapta o conceito de média como ponto de equilíbrio descrito no Programa 1. A Etapa 2 adapta a comparação entre média e mediana e a manipulação de 15 observações descritas no Programa 2. A Etapa 3 adapta o objetivo do Programa 3, que investiga como o formato da distribuição altera média e mediana. A Etapa 4 adapta o Programa 4, que apresenta a soma dos quadrados dos desvios, divide pelo número de observações e extrai a raiz quadrada para obter o desvio padrão. A Etapa 5 adapta o Programa 5, que compara o desvio padrão com os quartis e a mediana em uma amostra de 15 observações. Código, dados iniciais, controles, visualização e textos da interface são implementação independente deste repositório; não são reutilizados executáveis, código ou imagens originais.

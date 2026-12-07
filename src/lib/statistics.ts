@@ -83,6 +83,28 @@ export function weightedMedian(
 /**
  * Soma dos quadrados dos desvios em relação à média aritmética.
  */
+/**
+ * Quartis pelo método de posição mais próxima (nearest rank).
+ * Para n = 15: Q1 é a 4ª menor e Q3 a 4ª maior observação.
+ */
+export function quartilesByNearestRank(
+  values: readonly number[],
+): { q1: number; q3: number } {
+  validateValues(values);
+  if (values.length < 4) {
+    throw new RangeError("São necessárias pelo menos quatro observações para calcular os quartis.");
+  }
+
+  const ordered = [...values].sort((a, b) => a - b);
+  const lowerRank = Math.ceil(ordered.length / 4);
+  const upperRank = Math.ceil((3 * ordered.length) / 4);
+
+  return {
+    q1: ordered[lowerRank - 1],
+    q3: ordered[upperRank - 1],
+  };
+}
+
 export function sumSquaredDeviations(values: readonly number[]): number {
   validateValues(values);
   const mean = arithmeticMean(values);

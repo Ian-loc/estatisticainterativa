@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   arithmeticMean,
   median,
+  quartilesByNearestRank,
   sumOfSignedDeviations,
   sumSquaredDeviations,
   standardDeviation,
@@ -109,6 +110,34 @@ describe("weightedMedian", () => {
 
   it("rejects a distribution with no observations", () => {
     expect(() => weightedMedian([1, 2], [0, 0])).toThrow(RangeError);
+  });
+});
+
+describe("quartilesByNearestRank", () => {
+  const fifteenObservations = [6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22];
+
+  it("uses the fourth smallest and fourth largest observations for n = 15", () => {
+    expect(quartilesByNearestRank(fifteenObservations)).toEqual({ q1: 10, q3: 18 });
+  });
+
+  it("keeps the quartiles stable when one extreme observation changes but ranks do not", () => {
+    const withExtremeValue = [...fifteenObservations];
+    withExtremeValue[14] = 60;
+    expect(quartilesByNearestRank(withExtremeValue)).toEqual({ q1: 10, q3: 18 });
+  });
+
+  it("does not mutate the original observations", () => {
+    const values = [...fifteenObservations].reverse();
+    quartilesByNearestRank(values);
+    expect(values).toEqual([...fifteenObservations].reverse());
+  });
+
+  it("rejects fewer than four observations", () => {
+    expect(() => quartilesByNearestRank([1, 2, 3])).toThrow(RangeError);
+  });
+
+  it("rejects non-finite values", () => {
+    expect(() => quartilesByNearestRank([1, 2, 3, Number.NaN])).toThrow(TypeError);
   });
 });
 
