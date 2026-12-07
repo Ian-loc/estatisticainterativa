@@ -16,9 +16,9 @@ A página do curso declara que os vídeos são de livre uso e distribuição des
 
 ## Primeira entrega
 
-A primeira jornada implementa cinco explorações: três de centralidade — média como ponto de equilíbrio, comparação entre média e mediana diante de observações extremas e efeito do formato da distribuição — e duas de variabilidade — desvio padrão e comparação com quartis.
+A primeira jornada implementa seis explorações: três de centralidade — média como ponto de equilíbrio, comparação entre média e mediana diante de observações extremas e efeito do formato da distribuição — e três de variabilidade — desvio padrão, comparação com quartis em observações individuais e comparação em uma distribuição de frequências.
 
-As duas primeiras usam uma amostra editável de 15 valores. A terceira usa uma distribuição de frequências discreta, com dados simulados e controles independentes por valor. A quarta reutiliza as 15 observações para calcular soma dos quadrados, variância e desvio padrão com divisor n, além de representar a faixa média ± 1 desvio padrão. A quinta compara essa faixa com Q1, mediana e Q3, usando a regra de posição especificada no Programa 5.
+As duas primeiras usam uma amostra editável de 15 valores. A terceira usa uma distribuição de frequências discreta, com dados simulados e controles independentes por valor. A quarta reutiliza as 15 observações para calcular soma dos quadrados, variância e desvio padrão com divisor n, além de representar a faixa média ± 1 desvio padrão. A quinta compara essa faixa com Q1, mediana e Q3, usando a regra de posição especificada no Programa 5. A sexta reutiliza a distribuição de frequências da terceira atividade para comparar média, desvio padrão e quartis ponderados.
 
 Os valores iniciais são simulados e não representam dados empíricos nem reproduzem os valores do programa original.
 
@@ -57,4 +57,4 @@ npm run build
 
 ## Estado
 
-Fundação e cinco explorações iniciais em implementação. A aplicação ainda não está publicada. Integração à branch principal e publicação são etapas distintas e dependem de revisão e validação.
+Fundação e seis explorações iniciais em implementação. A aplicação ainda não está publicada. Integração à branch principal e publicação são etapas distintas e dependem de revisão e validação.

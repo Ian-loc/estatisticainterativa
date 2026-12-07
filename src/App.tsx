@@ -9,6 +9,10 @@ import {
   variance,
   weightedMean,
   weightedMedian,
+  weightedQuartilesByNearestRank,
+  weightedStandardDeviation,
+  weightedSumSquaredDeviations,
+  weightedVariance,
 } from "./lib/statistics";
 
 const initialValues = [6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22];
@@ -32,6 +36,10 @@ function distributionXPosition(value: number): number {
 }
 
 function dispersionXPosition(value: number, domainMin: number, domainMax: number): number {
+  return 40 + ((value - domainMin) / (domainMax - domainMin)) * 520;
+}
+
+function frequencyVariabilityXPosition(value: number, domainMin: number, domainMax: number): number {
   return 40 + ((value - domainMin) / (domainMax - domainMin)) * 520;
 }
 
@@ -72,6 +80,34 @@ export function App() {
     totalFrequency > 0 ? weightedMean(distributionValues, frequencies) : null;
   const distributionMedian =
     totalFrequency > 0 ? weightedMedian(distributionValues, frequencies) : null;
+  const distributionSquaredDeviationSum =
+    totalFrequency > 0
+      ? weightedSumSquaredDeviations(distributionValues, frequencies)
+      : null;
+  const distributionVariance =
+    totalFrequency > 0 ? weightedVariance(distributionValues, frequencies) : null;
+  const distributionStandardDeviation =
+    totalFrequency > 0
+      ? weightedStandardDeviation(distributionValues, frequencies)
+      : null;
+  const distributionQuartiles =
+    totalFrequency >= 4
+      ? weightedQuartilesByNearestRank(distributionValues, frequencies)
+      : null;
+  const distributionQ1 = distributionQuartiles?.q1 ?? null;
+  const distributionQ3 = distributionQuartiles?.q3 ?? null;
+  const distributionIQR =
+    distributionQ1 !== null && distributionQ3 !== null
+      ? distributionQ3 - distributionQ1
+      : null;
+  const distributionVariabilityDomainMin =
+    distributionMean !== null && distributionStandardDeviation !== null
+      ? Math.min(1, Math.floor(distributionMean - distributionStandardDeviation))
+      : 1;
+  const distributionVariabilityDomainMax =
+    distributionMean !== null && distributionStandardDeviation !== null
+      ? Math.max(9, Math.ceil(distributionMean + distributionStandardDeviation))
+      : 9;
 
   const distributionInterpretation =
     distributionMean === null || distributionMedian === null
@@ -806,12 +842,231 @@ export function App() {
           </p>
         </section>
 
+        <section className="distribution-variability" aria-labelledby="distribution-variability-title">
+          <p className="eyebrow">Etapa 6 · O desvio padrão e os quartis de uma distribuição</p>
+          <h3 id="distribution-variability-title">
+            Como a forma da distribuição altera a dispersão e os quartis?
+          </h3>
+          <p className="distribution-variability-intro">
+            Retome o histograma da etapa 3. As frequências que você altera
+            naquela atividade também atualizam esta comparação entre desvio
+            padrão, primeiro quartil e terceiro quartil.
+          </p>
+
+          <div className="distribution-variability-plot">
+            <svg viewBox="0 0 600 270" role="img" aria-labelledby="distribution-variability-plot-title distribution-variability-plot-desc">
+              <title id="distribution-variability-plot-title">Histograma com desvio padrão e quartis</title>
+              <desc id="distribution-variability-plot-desc">
+                As barras mostram as frequências dos valores discretos. A linha
+                vertical indica a média ponderada. A barra branca inferior
+                representa média mais ou menos um desvio padrão; a barra verde
+                superior representa Q1 a Q3, com a mediana marcada em rosa.
+              </desc>
+              <line x1="40" y1="232" x2="560" y2="232" stroke="#aab6bf" strokeWidth="1.5" />
+              {frequencies.map((frequency, index) => {
+                const center = frequencyVariabilityXPosition(
+                  distributionValues[index],
+                  distributionVariabilityDomainMin,
+                  distributionVariabilityDomainMax,
+                );
+                const spacing = 520 / (distributionVariabilityDomainMax - distributionVariabilityDomainMin);
+                const barWidth = Math.max(10, Math.min(34, spacing * 0.55));
+                const height = (frequency / maximumFrequency) * 92;
+                return (
+                  <g key={distributionValues[index]}>
+                    <rect
+                      x={center - barWidth / 2}
+                      y={140 - height}
+                      width={barWidth}
+                      height={height}
+                      rx="3"
+                      fill="#8ba99a"
+                    />
+                    <text
+                      x={center}
+                      y={Math.max(16, 134 - height)}
+                      textAnchor="middle"
+                      fontSize="10"
+                      fill="#53645a"
+                    >
+                      {frequency}
+                    </text>
+                    <text
+                      x={center}
+                      y="252"
+                      textAnchor="middle"
+                      fontSize="11"
+                      fill="#5d6b75"
+                    >
+                      {distributionValues[index]}
+                    </text>
+                  </g>
+                );
+              })}
+              {distributionMean !== null && (
+                <line
+                  x1={frequencyVariabilityXPosition(distributionMean, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                  y1="16"
+                  x2={frequencyVariabilityXPosition(distributionMean, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                  y2="188"
+                  stroke="#244e68"
+                  strokeWidth="2.5"
+                />
+              )}
+              {distributionMean !== null && distributionStandardDeviation !== null && (
+                <>
+                  <line
+                    x1={frequencyVariabilityXPosition(distributionMean - distributionStandardDeviation, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                    y1="184"
+                    x2={frequencyVariabilityXPosition(distributionMean + distributionStandardDeviation, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                    y2="184"
+                    stroke="#244e68"
+                    strokeWidth="10"
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1={frequencyVariabilityXPosition(distributionMean - distributionStandardDeviation, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                    y1="184"
+                    x2={frequencyVariabilityXPosition(distributionMean + distributionStandardDeviation, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                    y2="184"
+                    stroke="#fff"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                  />
+                  <text
+                    x={frequencyVariabilityXPosition(distributionMean, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                    y="174"
+                    textAnchor="middle"
+                    fontSize="10"
+                    fill="#244e68"
+                  >
+                    Média ± 1 DP
+                  </text>
+                </>
+              )}
+              {distributionQ1 !== null && distributionQ3 !== null && (
+                <>
+                  <line
+                    x1={frequencyVariabilityXPosition(distributionQ1, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                    y1="214"
+                    x2={frequencyVariabilityXPosition(distributionQ3, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                    y2="214"
+                    stroke="#2d795b"
+                    strokeWidth="10"
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1={frequencyVariabilityXPosition(distributionQ1, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                    y1="214"
+                    x2={frequencyVariabilityXPosition(distributionQ3, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                    y2="214"
+                    stroke="#fff"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1={frequencyVariabilityXPosition(distributionQ1, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                    y1="202"
+                    x2={frequencyVariabilityXPosition(distributionQ1, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                    y2="226"
+                    stroke="#2d795b"
+                    strokeWidth="2"
+                  />
+                  <line
+                    x1={frequencyVariabilityXPosition(distributionQ3, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                    y1="202"
+                    x2={frequencyVariabilityXPosition(distributionQ3, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                    y2="226"
+                    stroke="#2d795b"
+                    strokeWidth="2"
+                  />
+                  {distributionMedian !== null && (
+                    <circle
+                      cx={frequencyVariabilityXPosition(distributionMedian, distributionVariabilityDomainMin, distributionVariabilityDomainMax)}
+                      cy="214"
+                      r="7"
+                      fill="#c45b8c"
+                      stroke="#fff"
+                      strokeWidth="2"
+                    >
+                      <title>{"Mediana: " + format(distributionMedian)}</title>
+                    </circle>
+                  )}
+                </>
+              )}
+            </svg>
+            <div className="legend">
+              <span><i className="bar-key" /> Frequência</span>
+              <span><i className="line mean-line" /> Média ponderada</span>
+              <span><i className="sd-range-key" /> Média ± 1 DP</span>
+              <span><i className="iqr-range-key" /> Q1 a Q3</span>
+              <span><i className="median-key" /> Mediana</span>
+            </div>
+          </div>
+
+          <div className="distribution-variability-results" aria-live="polite">
+            <div className="distribution-variability-metric">
+              <span>Total de observações</span>
+              <strong>{totalFrequency}</strong>
+            </div>
+            <div className="distribution-variability-metric">
+              <span>Média ponderada</span>
+              <strong>{distributionMean === null ? "—" : format(distributionMean)}</strong>
+            </div>
+            <div className="distribution-variability-metric">
+              <span>Desvio padrão</span>
+              <strong>{distributionStandardDeviation === null ? "—" : format(distributionStandardDeviation)}</strong>
+            </div>
+            <div className="distribution-variability-metric">
+              <span>Primeiro quartil (Q1)</span>
+              <strong>{distributionQ1 === null ? "—" : format(distributionQ1)}</strong>
+            </div>
+            <div className="distribution-variability-metric">
+              <span>Mediana</span>
+              <strong>{distributionMedian === null ? "—" : format(distributionMedian)}</strong>
+            </div>
+            <div className="distribution-variability-metric">
+              <span>Terceiro quartil (Q3)</span>
+              <strong>{distributionQ3 === null ? "—" : format(distributionQ3)}</strong>
+            </div>
+            <div className="distribution-variability-metric">
+              <span>Intervalo interquartil</span>
+              <strong>{distributionIQR === null ? "—" : format(distributionIQR)}</strong>
+            </div>
+            <div className="distribution-variability-metric">
+              <span>Variância (divisor n)</span>
+              <strong>{distributionVariance === null ? "—" : format(distributionVariance)}</strong>
+            </div>
+          </div>
+
+          {totalFrequency < 4 && (
+            <p className="distribution-variability-feedback">
+              São necessárias pelo menos quatro observações para calcular os
+              quartis por posição. Aumente as frequências no histograma da etapa 3.
+            </p>
+          )}
+          <p className="formula">
+            Variância = Σ[fᵢ(xᵢ − x̄)²] / n. Desvio padrão = √Variância.
+            Os quartis são localizados pelas frequências acumuladas nas posições
+            mais próximas de n/4 e 3n/4.
+          </p>
+          <p className="distribution-variability-note">
+            O Programa 6 original usa um histograma de estaturas fictícias. Esta
+            adaptação reutiliza a distribuição discreta simulada da etapa 3.
+            Como a descrição do Programa 6 não especifica o algoritmo dos
+            quartis, esta implementação estende a regra de posição do Programa 5
+            usando frequências acumuladas. Essa escolha metodológica está
+            explicitada e pode ser revista se houver informação adicional da
+            fonte original.
+          </p>
+        </section>
+
       </section>
 
       <footer className="footer">
         <p>
           Referência pedagógica: Dr. Thiago F. Rangel, Curso de Estatística para
-          Pesquisa Científica, aula Medindo Tendências, Programas 1, 2, 3, 4 e 5.
+          Pesquisa Científica, aula Medindo Tendências, Programas 1, 2, 3, 4, 5 e 6.
           {" "}<a href="https://estat.bio.br/descrip.html" target="_blank" rel="noreferrer">
             Consultar a aula original
           </a>.

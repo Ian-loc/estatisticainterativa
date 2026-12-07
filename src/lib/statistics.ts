@@ -57,6 +57,74 @@ export function weightedMean(
   return weightedTotal / total;
 }
 
+/**
+ * Soma ponderada dos quadrados dos desvios em relação à média ponderada.
+ */
+export function weightedSumSquaredDeviations(
+  values: readonly number[],
+  frequencies: readonly number[],
+): number {
+  validateFrequencyDistribution(values, frequencies);
+  const mean = weightedMean(values, frequencies);
+  return values.reduce(
+    (sum, value, index) => sum + frequencies[index] * (value - mean) ** 2,
+    0,
+  );
+}
+
+/**
+ * Variância descritiva de uma distribuição de frequências, com divisor n.
+ */
+export function weightedVariance(
+  values: readonly number[],
+  frequencies: readonly number[],
+): number {
+  const total = validateFrequencyDistribution(values, frequencies);
+  return weightedSumSquaredDeviations(values, frequencies) / total;
+}
+
+/**
+ * Desvio padrão ponderado correspondente à variância com divisor n.
+ */
+export function weightedStandardDeviation(
+  values: readonly number[],
+  frequencies: readonly number[],
+): number {
+  return Math.sqrt(weightedVariance(values, frequencies));
+}
+
+/**
+ * Quartis por posição mais próxima em uma distribuição de frequências.
+ * As posições são localizadas pela frequência acumulada.
+ */
+export function weightedQuartilesByNearestRank(
+  values: readonly number[],
+  frequencies: readonly number[],
+): { q1: number; q3: number } {
+  const total = validateFrequencyDistribution(values, frequencies);
+  if (total < 4) {
+    throw new RangeError("São necessárias pelo menos quatro observações para calcular os quartis.");
+  }
+
+  const ordered = values
+    .map((value, index) => ({ value, frequency: frequencies[index] }))
+    .sort((a, b) => a.value - b.value);
+
+  function valueAtRank(rank: number): number {
+    let cumulativeFrequency = 0;
+    for (const item of ordered) {
+      cumulativeFrequency += item.frequency;
+      if (rank <= cumulativeFrequency) return item.value;
+    }
+    throw new RangeError("Não foi possível localizar a posição do quartil.");
+  }
+
+  return {
+    q1: valueAtRank(Math.ceil(total / 4)),
+    q3: valueAtRank(Math.ceil((3 * total) / 4)),
+  };
+}
+
 export function weightedMedian(
   values: readonly number[],
   frequencies: readonly number[],

@@ -9,6 +9,10 @@ import {
   variance,
   weightedMean,
   weightedMedian,
+  weightedQuartilesByNearestRank,
+  weightedStandardDeviation,
+  weightedSumSquaredDeviations,
+  weightedVariance,
 } from "./statistics";
 
 const observations = [6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22];
@@ -87,6 +91,39 @@ describe("weightedMean", () => {
 
   it("rejects a distribution with no observations", () => {
     expect(() => weightedMean([1, 2], [0, 0])).toThrow(RangeError);
+  });
+});
+
+describe("weighted dispersion and quartiles", () => {
+  it("calculates the squared deviations, variance and standard deviation for a symmetric distribution", () => {
+    expect(weightedSumSquaredDeviations(bins, symmetricFrequencies)).toBe(154);
+    expect(weightedVariance(bins, symmetricFrequencies)).toBeCloseTo(154 / 54);
+    expect(weightedStandardDeviation(bins, symmetricFrequencies)).toBeCloseTo(Math.sqrt(154 / 54));
+  });
+
+  it("calculates quartiles from cumulative frequencies", () => {
+    expect(weightedQuartilesByNearestRank(bins, symmetricFrequencies)).toEqual({ q1: 4, q3: 6 });
+  });
+
+  it("shows the right tail in the upper quartile", () => {
+    expect(weightedQuartilesByNearestRank(bins, rightSkewedFrequencies)).toEqual({ q1: 1, q3: 4 });
+  });
+
+  it("shows the left tail in the lower quartile", () => {
+    expect(weightedQuartilesByNearestRank(bins, leftSkewedFrequencies)).toEqual({ q1: 6, q3: 9 });
+  });
+
+  it("uses n as the divisor for a right-skewed distribution", () => {
+    expect(weightedStandardDeviation(bins, rightSkewedFrequencies)).toBeCloseTo(Math.sqrt(206.6 / 60));
+  });
+
+  it("rejects fewer than four observations for quartiles", () => {
+    expect(() => weightedQuartilesByNearestRank([1, 2, 3], [1, 0, 0])).toThrow(RangeError);
+  });
+
+  it("rejects invalid frequency arrays", () => {
+    expect(() => weightedVariance([1, 2], [1, -1])).toThrow(RangeError);
+    expect(() => weightedStandardDeviation([1, 2], [0, 0])).toThrow(RangeError);
   });
 });
 

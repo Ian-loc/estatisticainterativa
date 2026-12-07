@@ -2,11 +2,11 @@
 
 **Referência:** Thiago F. Rangel, Curso de Estatística para Pesquisa Científica, aula Medindo Tendências.  
 **Fonte:** https://estat.bio.br/descrip.html  
-**Estado:** cinco explorações implementadas; validação pedagógica humana pendente.
+**Estado:** seis explorações implementadas; validação pedagógica humana pendente.
 
 ## Escopo da jornada
 
-A aula original organiza a investigação em medidas de centralidade, medidas de variabilidade e representação gráfica. Esta entrega cobre três explorações de centralidade e duas de variabilidade: desvio padrão e comparação com quartis. A análise de desvio padrão e quantis em distribuições de frequências e o boxplot permanecem como etapas posteriores.
+A aula original organiza a investigação em medidas de centralidade, medidas de variabilidade e representação gráfica. Esta entrega cobre três explorações de centralidade e três de variabilidade: desvio padrão, comparação com quartis em observações individuais e comparação em uma distribuição de frequências. O boxplot permanece como etapa posterior.
 
 ## Etapa 1 — Buscando o valor da média
 
@@ -149,6 +149,36 @@ A implementação usa essa regra de posição, sem interpolação entre valores.
 
 O desvio padrão utiliza a magnitude de todos os desvios em relação à média e eleva essas diferenças ao quadrado. Os quartis dependem das posições dos valores ordenados e podem permanecer estáveis quando uma observação extrema muda sem alterar as posições que definem Q1 e Q3. Diferentes métodos de cálculo de quartis podem produzir resultados distintos; por isso, a convenção adotada é explicitada.
 
+## Etapa 6 — O desvio padrão e os quartis de uma distribuição
+
+### Pergunta
+
+Como a forma de uma distribuição de frequências altera o desvio padrão e os quartis?
+
+### Objetivo
+
+Investigar como a concentração e a assimetria das frequências afetam medidas de dispersão e posição.
+
+### Exploração
+
+A aplicação reutiliza as frequências editáveis da Etapa 3. O estudante pode alternar entre distribuições simétricas e assimétricas ou editar cada frequência. A interface calcula média ponderada, variância com divisor n, desvio padrão, mediana, Q1, Q3 e intervalo interquartil, além de representar as medidas junto ao histograma.
+
+### Cálculos
+
+Para valores xᵢ e frequências fᵢ:
+
+x̄ = Σ(fᵢxᵢ) / n
+
+σ² = Σ[fᵢ(xᵢ − x̄)²] / n
+
+σ = √σ²
+
+Os quartis são localizados pelas posições mais próximas de n/4 e 3n/4, usando frequências acumuladas. A implementação exige pelo menos quatro observações para calcular quartis.
+
+### Limite da adaptação e decisão metodológica
+
+O Programa 6 original usa um histograma de estaturas fictícias. Esta implementação reutiliza a distribuição discreta simulada de nove valores da Etapa 3. A descrição pública do Programa 6 não especifica o algoritmo dos quartis; por isso, a implementação estende a regra de posição do Programa 5 por meio das frequências acumuladas. Essa escolha é uma decisão de implementação, não uma especificação explícita da fonte.
+
 ## Critérios de aceitação
 
 - Alterar uma frequência atualiza média ponderada, mediana e total de observações.
@@ -164,6 +194,9 @@ O desvio padrão utiliza a magnitude de todos os desvios em relação à média 
 - Para n = 15, Q1 corresponde à quarta menor observação e Q3 à quarta maior, sem interpolação.
 - O intervalo interquartil é calculado como Q3 − Q1.
 - A visualização distingue a faixa média ± 1 desvio padrão, o intervalo Q1–Q3 e a mediana.
+- A Etapa 6 recalcula média, variância, desvio padrão e quartis ao alterar as frequências da Etapa 3.
+- Os cálculos ponderados usam o total de frequências como n e o divisor n na variância.
+- Os quartis da distribuição são localizados pela frequência acumulada, com método explicitado como adaptação.
 - As entradas podem ser operadas por teclado.
 
 ## Dados
@@ -176,4 +209,4 @@ A comparação entre média e mediana pode ajudar a perceber a influência de va
 
 ## Adaptação e procedência
 
-A Etapa 1 adapta o conceito de média como ponto de equilíbrio descrito no Programa 1. A Etapa 2 adapta a comparação entre média e mediana e a manipulação de 15 observações descritas no Programa 2. A Etapa 3 adapta o objetivo do Programa 3, que investiga como o formato da distribuição altera média e mediana. A Etapa 4 adapta o Programa 4, que apresenta a soma dos quadrados dos desvios, divide pelo número de observações e extrai a raiz quadrada para obter o desvio padrão. A Etapa 5 adapta o Programa 5, que compara o desvio padrão com os quartis e a mediana em uma amostra de 15 observações. Código, dados iniciais, controles, visualização e textos da interface são implementação independente deste repositório; não são reutilizados executáveis, código ou imagens originais.
+A Etapa 1 adapta o conceito de média como ponto de equilíbrio descrito no Programa 1. A Etapa 2 adapta a comparação entre média e mediana e a manipulação de 15 observações descritas no Programa 2. A Etapa 3 adapta o objetivo do Programa 3, que investiga como o formato da distribuição altera média e mediana. A Etapa 4 adapta o Programa 4, que apresenta a soma dos quadrados dos desvios, divide pelo número de observações e extrai a raiz quadrada para obter o desvio padrão. A Etapa 5 adapta o Programa 5, que compara o desvio padrão com os quartis e a mediana em uma amostra de 15 observações. A Etapa 6 adapta o Programa 6, que investiga o efeito do formato de uma distribuição de frequências sobre o desvio padrão e os quartis. Código, dados iniciais, controles, visualização e textos da interface são implementação independente deste repositório; não são reutilizados executáveis, código ou imagens originais.
