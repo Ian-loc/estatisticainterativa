@@ -3,6 +3,9 @@ import {
   arithmeticMean,
   median,
   sumOfSignedDeviations,
+  sumSquaredDeviations,
+  standardDeviation,
+  variance,
   weightedMean,
   weightedMedian,
 } from "./statistics";
@@ -106,6 +109,46 @@ describe("weightedMedian", () => {
 
   it("rejects a distribution with no observations", () => {
     expect(() => weightedMedian([1, 2], [0, 0])).toThrow(RangeError);
+  });
+});
+
+describe("sumSquaredDeviations", () => {
+  it("sums squared deviations from the arithmetic mean", () => {
+    expect(sumSquaredDeviations([2, 4, 4, 4, 5, 5, 7, 9])).toBe(32);
+  });
+
+  it("returns zero when all observations are equal", () => {
+    expect(sumSquaredDeviations([5, 5, 5])).toBe(0);
+  });
+
+  it("rejects an empty list", () => {
+    expect(() => sumSquaredDeviations([])).toThrow(RangeError);
+  });
+
+  it("rejects non-finite values", () => {
+    expect(() => sumSquaredDeviations([1, Number.POSITIVE_INFINITY])).toThrow(TypeError);
+  });
+});
+
+describe("variance and standardDeviation", () => {
+  it("calculates variance and standard deviation for the reference example", () => {
+    const values = [2, 4, 4, 4, 5, 5, 7, 9];
+    expect(variance(values)).toBe(4);
+    expect(standardDeviation(values)).toBe(2);
+  });
+
+  it("uses n as the divisor, matching the lesson's convention", () => {
+    expect(variance([1, 2, 3])).toBeCloseTo(2 / 3);
+    expect(standardDeviation([1, 2, 3])).toBeCloseTo(Math.sqrt(2 / 3));
+  });
+
+  it("returns zero when all observations are equal", () => {
+    expect(standardDeviation([8, 8, 8])).toBe(0);
+  });
+
+  it("rejects an empty list", () => {
+    expect(() => variance([])).toThrow(RangeError);
+    expect(() => standardDeviation([])).toThrow(RangeError);
   });
 });
 

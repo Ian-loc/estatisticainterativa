@@ -2,7 +2,10 @@ import { useState } from "react";
 import {
   arithmeticMean,
   median,
+  standardDeviation,
   sumOfSignedDeviations,
+  sumSquaredDeviations,
+  variance,
   weightedMean,
   weightedMedian,
 } from "./lib/statistics";
@@ -27,12 +30,23 @@ function distributionXPosition(value: number): number {
   return 50 + ((value - 1) / 8) * 500;
 }
 
+function dispersionXPosition(value: number, domainMin: number, domainMax: number): number {
+  return 40 + ((value - domainMin) / (domainMax - domainMin)) * 520;
+}
+
 export function App() {
   const [values, setValues] = useState(initialValues);
   const [reference, setReference] = useState(12);
   const [frequencies, setFrequencies] = useState(symmetricFrequencies);
   const mean = arithmeticMean(values);
   const medianValue = median(values);
+  const squaredDeviationSum = sumSquaredDeviations(values);
+  const varianceValue = variance(values);
+  const standardDeviationValue = standardDeviation(values);
+  const standardDeviationLower = mean - standardDeviationValue;
+  const standardDeviationUpper = mean + standardDeviationValue;
+  const dispersionDomainMin = Math.floor(Math.min(0, standardDeviationLower));
+  const dispersionDomainMax = Math.ceil(Math.max(60, standardDeviationUpper));
   const deviationSum = sumOfSignedDeviations(values, reference);
   const balanced = Math.abs(deviationSum) < 1e-9;
   const domainMax = Math.max(
@@ -447,12 +461,165 @@ export function App() {
             didática, não uma reprodução dos dados ou do programa original.
           </p>
         </section>
+        <section className="dispersion" aria-labelledby="dispersion-title">
+          <p className="eyebrow">Etapa 4 · O desvio padrão</p>
+          <h3 id="dispersion-title">
+            Como resumir a dispersão das observações em torno da média?
+          </h3>
+          <p className="dispersion-intro">
+            Use as mesmas 15 observações editáveis das etapas anteriores. Os
+            desvios positivos e negativos se anulam quando somados; por isso,
+            elevamos cada desvio ao quadrado, calculamos a média desses
+            quadrados e extraímos a raiz quadrada.
+          </p>
+
+          <div className="dispersion-plot">
+            <svg viewBox="0 0 600 224" role="img" aria-labelledby="dispersion-plot-title dispersion-plot-desc">
+              <title id="dispersion-plot-title">Observações, média e faixa de um desvio padrão</title>
+              <desc id="dispersion-plot-desc">
+                Cada círculo representa uma observação. Círculos verdes estão
+                acima da média, vermelhos abaixo e azuis sobre a média. A linha
+                vertical marca a média e a barra branca horizontal representa
+                a faixa entre média menos um desvio padrão e média mais um
+                desvio padrão.
+              </desc>
+              <line x1="40" y1="174" x2="560" y2="174" stroke="#aab6bf" strokeWidth="1.5" />
+              {values.map((value, index) => {
+                const relation =
+                  value > mean ? "acima da média" : value < mean ? "abaixo da média" : "igual à média";
+                const pointColor =
+                  value > mean ? "#2d795b" : value < mean ? "#b45d35" : "#527d91";
+                return (
+                  <circle
+                    key={index}
+                    cx={dispersionXPosition(value, dispersionDomainMin, dispersionDomainMax)}
+                    cy={30 + (index % 5) * 18}
+                    r="6"
+                    fill={pointColor}
+                    stroke="#fff"
+                    strokeWidth="1.5"
+                  >
+                    <title>{"Observação " + (index + 1) + ": " + format(value) + ", " + relation}</title>
+                  </circle>
+                );
+              })}
+              <line
+                x1={dispersionXPosition(mean, dispersionDomainMin, dispersionDomainMax)}
+                y1="16"
+                x2={dispersionXPosition(mean, dispersionDomainMin, dispersionDomainMax)}
+                y2="156"
+                stroke="#244e68"
+                strokeWidth="2.5"
+              />
+              <text
+                x={dispersionXPosition(mean, dispersionDomainMin, dispersionDomainMax)}
+                y="13"
+                textAnchor="middle"
+                fontSize="12"
+                fontWeight="700"
+                fill="#244e68"
+              >
+                Média
+              </text>
+              <line
+                x1={dispersionXPosition(standardDeviationLower, dispersionDomainMin, dispersionDomainMax)}
+                y1="145"
+                x2={dispersionXPosition(standardDeviationUpper, dispersionDomainMin, dispersionDomainMax)}
+                y2="145"
+                stroke="#244e68"
+                strokeWidth="10"
+                strokeLinecap="round"
+              />
+              <line
+                x1={dispersionXPosition(standardDeviationLower, dispersionDomainMin, dispersionDomainMax)}
+                y1="145"
+                x2={dispersionXPosition(standardDeviationUpper, dispersionDomainMin, dispersionDomainMax)}
+                y2="145"
+                stroke="#fff"
+                strokeWidth="6"
+                strokeLinecap="round"
+              />
+              <line
+                x1={dispersionXPosition(standardDeviationLower, dispersionDomainMin, dispersionDomainMax)}
+                y1="133"
+                x2={dispersionXPosition(standardDeviationLower, dispersionDomainMin, dispersionDomainMax)}
+                y2="157"
+                stroke="#244e68"
+                strokeWidth="2"
+              />
+              <line
+                x1={dispersionXPosition(standardDeviationUpper, dispersionDomainMin, dispersionDomainMax)}
+                y1="133"
+                x2={dispersionXPosition(standardDeviationUpper, dispersionDomainMin, dispersionDomainMax)}
+                y2="157"
+                stroke="#244e68"
+                strokeWidth="2"
+              />
+              <text x="40" y="199" fontSize="12" fill="#5d6b75">{format(dispersionDomainMin)}</text>
+              <text x="300" y="199" textAnchor="middle" fontSize="12" fill="#5d6b75">
+                {format((dispersionDomainMin + dispersionDomainMax) / 2)}
+              </text>
+              <text x="560" y="199" textAnchor="end" fontSize="12" fill="#5d6b75">{format(dispersionDomainMax)}</text>
+            </svg>
+            <div className="legend">
+              <span><i className="dot below-mean-key" /> Abaixo da média</span>
+              <span><i className="dot above-mean-key" /> Acima da média</span>
+              <span><i className="dot equal-mean-key" /> Igual à média</span>
+              <span><i className="sd-range-key" /> Faixa média ± 1 DP</span>
+            </div>
+          </div>
+
+          <div className="dispersion-results" aria-live="polite">
+            <div className="dispersion-metric">
+              <span>Média</span>
+              <strong>{format(mean)}</strong>
+            </div>
+            <div className="dispersion-metric">
+              <span>Soma dos quadrados dos desvios</span>
+              <strong>{format(squaredDeviationSum)}</strong>
+            </div>
+            <div className="dispersion-metric">
+              <span>Variância (divisor n)</span>
+              <strong>{format(varianceValue)}</strong>
+              <small>Unidade ao quadrado</small>
+            </div>
+            <div className="dispersion-metric">
+              <span>Desvio padrão</span>
+              <strong>{format(standardDeviationValue)}</strong>
+              <small>Na unidade original dos dados</small>
+            </div>
+          </div>
+
+          <div className="dispersion-range">
+            <span>Faixa descritiva: média ± 1 desvio padrão</span>
+            <strong>{format(standardDeviationLower)} a {format(standardDeviationUpper)}</strong>
+          </div>
+
+          <p className="dispersion-feedback">
+            Como os desvios são elevados ao quadrado, observações muito afastadas
+            da média exercem influência maior sobre o desvio padrão. Compare a
+            faixa e a medida antes e depois de alterar um valor extremo.
+          </p>
+          <p className="formula">
+            Variância = Σ(xᵢ − x̄)² / n. Desvio padrão = √Variância. A variância
+            fica na unidade ao quadrado; o desvio padrão retorna à unidade
+            original da variável.
+          </p>
+          <p className="dispersion-note">
+            Esta experiência segue a convenção descrita no Programa 4: a soma
+            dos quadrados é dividida pelo número de observações (n), sem a
+            correção n − 1. A faixa média ± 1 desvio padrão é descritiva; não é
+            um intervalo de confiança nem garante uma proporção fixa de
+            observações para qualquer distribuição.
+          </p>
+        </section>
+
       </section>
 
       <footer className="footer">
         <p>
           Referência pedagógica: Dr. Thiago F. Rangel, Curso de Estatística para
-          Pesquisa Científica, aula Medindo Tendências, Programas 1, 2 e 3.
+          Pesquisa Científica, aula Medindo Tendências, Programas 1, 2, 3 e 4.
           {" "}<a href="https://estat.bio.br/descrip.html" target="_blank" rel="noreferrer">
             Consultar a aula original
           </a>.

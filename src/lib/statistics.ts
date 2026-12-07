@@ -80,6 +80,29 @@ export function weightedMedian(
   return (valueAtRank(lowerRank) + valueAtRank(upperRank)) / 2;
 }
 
+/**
+ * Soma dos quadrados dos desvios em relação à média aritmética.
+ */
+export function sumSquaredDeviations(values: readonly number[]): number {
+  validateValues(values);
+  const mean = arithmeticMean(values);
+  return values.reduce((sum, value) => sum + (value - mean) ** 2, 0);
+}
+
+/**
+ * Variância descritiva com divisor n, conforme a convenção do Programa 4.
+ */
+export function variance(values: readonly number[]): number {
+  return sumSquaredDeviations(values) / values.length;
+}
+
+/**
+ * Desvio padrão correspondente à variância calculada com divisor n.
+ */
+export function standardDeviation(values: readonly number[]): number {
+  return Math.sqrt(variance(values));
+}
+
 export function sumOfSignedDeviations(
   values: readonly number[],
   reference: number,

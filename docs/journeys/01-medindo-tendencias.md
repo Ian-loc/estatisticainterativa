@@ -2,11 +2,11 @@
 
 **Referência:** Thiago F. Rangel, Curso de Estatística para Pesquisa Científica, aula Medindo Tendências.  
 **Fonte:** https://estat.bio.br/descrip.html  
-**Estado:** três primeiras explorações implementadas; validação pedagógica humana pendente.
+**Estado:** quatro explorações implementadas; validação pedagógica humana pendente.
 
 ## Escopo da jornada
 
-A aula original organiza a investigação em medidas de centralidade, medidas de variabilidade e representação gráfica. Esta entrega cobre as três primeiras explorações de centralidade. Desvio padrão, quantis e boxplot permanecem como etapas posteriores.
+A aula original organiza a investigação em medidas de centralidade, medidas de variabilidade e representação gráfica. Esta entrega cobre três explorações de centralidade e uma de variabilidade. Quantis e boxplot permanecem como etapas posteriores.
 
 ## Etapa 1 — Buscando o valor da média
 
@@ -83,6 +83,40 @@ A mediana é determinada pela posição central da amostra expandida de acordo c
 
 A aula original utiliza um histograma de uma distribuição fictícia de estaturas e permite modificar as frequências das classes. Esta implementação usa nove valores discretos simulados para tornar os cálculos transparentes. Portanto, a experiência preserva o objetivo conceitual, mas não reproduz o tipo de variável, os dados ou o programa original.
 
+## Etapa 4 — O desvio padrão
+
+### Pergunta
+
+Como resumir a dispersão das observações em torno da média sem que desvios positivos e negativos se anulem?
+
+### Objetivo
+
+Compreender o desvio padrão como a raiz quadrada da média dos quadrados dos desvios em relação à média aritmética e observar sua sensibilidade a valores extremos.
+
+### Exploração
+
+O estudante reutiliza as 15 observações editáveis das etapas anteriores. A média é recalculada a cada alteração; as observações acima e abaixo da média são distinguidas no gráfico. A aplicação calcula a soma dos quadrados dos desvios, a variância, o desvio padrão e representa a faixa descritiva entre média menos um desvio padrão e média mais um desvio padrão.
+
+### Cálculos e convenção
+
+A soma dos quadrados dos desvios é:
+
+SQ = Σ(xᵢ − x̄)²
+
+A variância nesta experiência é:
+
+σ² = SQ / n
+
+O desvio padrão é:
+
+σ = √σ²
+
+A descrição do Programa 4 determina dividir a soma dos quadrados pelo número de observações. A implementação, portanto, usa divisor n. Não aplica a correção n − 1, que corresponde a outra convenção de estimação da variância populacional a partir de uma amostra.
+
+### Interpretação e limites
+
+O desvio padrão retorna à unidade original da variável, enquanto a variância fica na unidade ao quadrado. Como as diferenças são elevadas ao quadrado, observações extremas têm influência ampliada sobre a medida. A faixa média ± 1 desvio padrão é uma representação descritiva; não é intervalo de confiança e não garante uma proporção fixa de observações para qualquer distribuição.
+
 ## Critérios de aceitação
 
 - Alterar uma frequência atualiza média ponderada, mediana e total de observações.
@@ -91,6 +125,10 @@ A aula original utiliza um histograma de uma distribuição fictícia de estatur
 - Frequências devem ser inteiros não negativos; uma distribuição sem observações não produz medidas.
 - Os exemplos simétrico e assimétricos apresentam relações esperadas entre média e mediana.
 - Os dados são identificados como simulados.
+- A soma dos quadrados dos desvios, a variância e o desvio padrão são recalculados quando uma observação muda.
+- A variância e o desvio padrão usam divisor n, conforme o Programa 4.
+- O gráfico distingue observações acima e abaixo da média e representa a faixa média ± 1 desvio padrão.
+- A faixa é identificada como descritiva, sem ser confundida com intervalo de confiança.
 - As entradas podem ser operadas por teclado.
 
 ## Dados
@@ -103,4 +141,4 @@ A comparação entre média e mediana pode ajudar a perceber a influência de va
 
 ## Adaptação e procedência
 
-A Etapa 1 adapta o conceito de média como ponto de equilíbrio descrito no Programa 1. A Etapa 2 adapta a comparação entre média e mediana e a manipulação de 15 observações descritas no Programa 2. A Etapa 3 adapta o objetivo do Programa 3, que investiga como o formato da distribuição altera média e mediana. Código, dados iniciais, controles, visualização e textos da interface são implementação independente deste repositório; não são reutilizados executáveis, código ou imagens originais.
+A Etapa 1 adapta o conceito de média como ponto de equilíbrio descrito no Programa 1. A Etapa 2 adapta a comparação entre média e mediana e a manipulação de 15 observações descritas no Programa 2. A Etapa 3 adapta o objetivo do Programa 3, que investiga como o formato da distribuição altera média e mediana. A Etapa 4 adapta o Programa 4, que apresenta a soma dos quadrados dos desvios, divide pelo número de observações e extrai a raiz quadrada para obter o desvio padrão. Código, dados iniciais, controles, visualização e textos da interface são implementação independente deste repositório; não são reutilizados executáveis, código ou imagens originais.
