@@ -18,6 +18,11 @@ jobs:
           node-version: 22.12.0
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Emit lockfile for one-time bootstrap
+        run: |
+          echo "LOCKFILE_START"
+          cat package-lock.json
+          echo "LOCKFILE_END"
       - name: Run statistical tests
         run: npm test
       - name: Build application
