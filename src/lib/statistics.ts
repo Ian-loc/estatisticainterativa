@@ -97,6 +97,61 @@ export function weightedStandardDeviation(
  * Quartis por posição mais próxima em uma distribuição de frequências.
  * As posições são localizadas pela frequência acumulada.
  */
+/**
+ * Resumo de boxplot ponderado.
+ * Adota cercas de Tukey (1,5 × IQR) como decisão explícita desta implementação.
+ */
+export function weightedBoxplotSummary(
+  values: readonly number[],
+  frequencies: readonly number[],
+): {
+  q1: number;
+  median: number;
+  q3: number;
+  iqr: number;
+  lowerFence: number;
+  upperFence: number;
+  lowerWhisker: number;
+  upperWhisker: number;
+  outliers: { value: number; frequency: number }[];
+} {
+  const total = validateFrequencyDistribution(values, frequencies);
+  if (total < 4) {
+    throw new RangeError("São necessárias pelo menos quatro observações para calcular o boxplot.");
+  }
+
+  const { q1, q3 } = weightedQuartilesByNearestRank(values, frequencies);
+  const medianValue = weightedMedian(values, frequencies);
+  const iqr = q3 - q1;
+  const lowerFence = q1 - 1.5 * iqr;
+  const upperFence = q3 + 1.5 * iqr;
+  const observed = values
+    .map((value, index) => ({ value, frequency: frequencies[index] }))
+    .filter((item) => item.frequency > 0)
+    .sort((a, b) => a.value - b.value);
+
+  const lowerWhisker =
+    observed.find((item) => item.value >= lowerFence)?.value ?? observed[0].value;
+  const upperWhisker =
+    [...observed].reverse().find((item) => item.value <= upperFence)?.value ??
+    observed[observed.length - 1].value;
+  const outliers = observed.filter(
+    (item) => item.value < lowerFence || item.value > upperFence,
+  );
+
+  return {
+    q1,
+    median: medianValue,
+    q3,
+    iqr,
+    lowerFence,
+    upperFence,
+    lowerWhisker,
+    upperWhisker,
+    outliers,
+  };
+}
+
 export function weightedQuartilesByNearestRank(
   values: readonly number[],
   frequencies: readonly number[],

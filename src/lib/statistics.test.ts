@@ -7,6 +7,7 @@ import {
   sumSquaredDeviations,
   standardDeviation,
   variance,
+  weightedBoxplotSummary,
   weightedMean,
   weightedMedian,
   weightedQuartilesByNearestRank,
@@ -91,6 +92,48 @@ describe("weightedMean", () => {
 
   it("rejects a distribution with no observations", () => {
     expect(() => weightedMean([1, 2], [0, 0])).toThrow(RangeError);
+  });
+});
+
+describe("weightedBoxplotSummary", () => {
+  it("returns quartiles, median and whiskers for a symmetric distribution without outliers", () => {
+    expect(weightedBoxplotSummary(bins, symmetricFrequencies)).toEqual({
+      q1: 4,
+      median: 5,
+      q3: 6,
+      iqr: 2,
+      lowerFence: 1,
+      upperFence: 9,
+      lowerWhisker: 1,
+      upperWhisker: 9,
+      outliers: [],
+    });
+  });
+
+  it("identifies the high outlier in a right-skewed distribution", () => {
+    expect(weightedBoxplotSummary(bins, rightSkewedFrequencies)).toMatchObject({
+      q1: 1,
+      median: 2,
+      q3: 4,
+      lowerWhisker: 1,
+      upperWhisker: 8,
+      outliers: [{ value: 9, frequency: 1 }],
+    });
+  });
+
+  it("identifies the low outlier in a left-skewed distribution", () => {
+    expect(weightedBoxplotSummary(bins, leftSkewedFrequencies)).toMatchObject({
+      q1: 6,
+      median: 8,
+      q3: 9,
+      lowerWhisker: 2,
+      upperWhisker: 9,
+      outliers: [{ value: 1, frequency: 1 }],
+    });
+  });
+
+  it("rejects fewer than four observations", () => {
+    expect(() => weightedBoxplotSummary([1, 2, 3], [1, 0, 0])).toThrow(RangeError);
   });
 });
 

@@ -146,6 +146,24 @@ a:hover { color: #163f53; }
 .distribution-variability .formula { margin-bottom: 0; color: #566671; }
 .distribution-variability-note { margin-bottom: 0; padding-top: 12px; border-top: 1px solid #e1e7eb; color: #64727d; font-size: .82rem; line-height: 1.6; }
 
+
+.boxplot { margin-top: 26px; padding: 22px; border: 1px solid #dce5e8; border-radius: 14px; background: #f7faf8; }
+.boxplot > .eyebrow { margin-bottom: 9px; color: #47745f; }
+.boxplot h3 { margin: 0; color: #244357; font-size: clamp(1.08rem, 2.5vw, 1.3rem); line-height: 1.4; }
+.boxplot-intro { max-width: 780px; margin: 10px 0 18px; color: #566671; line-height: 1.65; }
+.boxplot-plot { padding: 12px 14px 8px; border: 1px solid #e0e6ea; border-radius: 12px; background: #fff; }
+.boxplot-plot svg { display: block; width: 100%; height: auto; }
+.whisker-key { width: 18px; height: 0; border-top: 2px solid #47745f; }
+.outlier-key { width: 10px; height: 10px; border-radius: 50%; background: #b45d35; }
+.boxplot-results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.boxplot-metric { min-width: 0; padding: 13px; border: 1px solid #dce5e1; border-radius: 10px; background: #fff; }
+.boxplot-metric span { display: block; color: #5b6f65; font-size: .78rem; font-weight: 700; line-height: 1.4; }
+.boxplot-metric strong { display: block; margin-top: 6px; color: #234d3a; font-size: 1.3rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.boxplot-metric small { display: block; margin-top: 5px; color: #718078; font-size: .72rem; line-height: 1.4; overflow-wrap: anywhere; }
+.boxplot-feedback { margin: 14px 0; padding: 12px 14px; border-left: 3px solid #4b8064; border-radius: 0 8px 8px 0; background: #eaf3ee; color: #566671; font-size: .9rem; line-height: 1.6; }
+.boxplot .formula { margin-bottom: 0; color: #566671; }
+.boxplot-note { margin-bottom: 0; padding-top: 12px; border-top: 1px solid #e1e7eb; color: #64727d; font-size: .82rem; line-height: 1.6; }
+
 .footer { padding: 20px 2px 0; color: #64727d; font-size: .83rem; line-height: 1.6; }
 .footer p { margin: 7px 0; }
 
@@ -157,9 +175,9 @@ a:hover { color: #163f53; }
   .journey { padding: 18px 14px; }
   .journey-topline, .section-heading { align-items: flex-start; flex-direction: column; }
   .values-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .comparison, .distribution, .dispersion, .quantiles, .distribution-variability { padding: 17px 14px; }
+  .comparison, .distribution, .dispersion, .quantiles, .distribution-variability, .boxplot { padding: 17px 14px; }
   .comparison-metrics, .distribution-results { grid-template-columns: 1fr; }
-  .dispersion-results, .quantile-results, .distribution-variability-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dispersion-results, .quantile-results, .distribution-variability-results, .boxplot-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dispersion-range { align-items: flex-start; flex-direction: column; }
   .dispersion-range strong { text-align: left; }
   .distribution-plot { padding: 10px 6px 6px; }

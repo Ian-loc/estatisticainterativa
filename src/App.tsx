@@ -7,6 +7,7 @@ import {
   sumOfSignedDeviations,
   sumSquaredDeviations,
   variance,
+  weightedBoxplotSummary,
   weightedMean,
   weightedMedian,
   weightedQuartilesByNearestRank,
@@ -100,6 +101,12 @@ export function App() {
     distributionQ1 !== null && distributionQ3 !== null
       ? distributionQ3 - distributionQ1
       : null;
+  const distributionBoxplot =
+    totalFrequency >= 4
+      ? weightedBoxplotSummary(distributionValues, frequencies)
+      : null;
+  const distributionBoxplotOutlierCount =
+    distributionBoxplot?.outliers.reduce((sum, item) => sum + item.frequency, 0) ?? 0;
   const distributionVariabilityDomainMin =
     distributionMean !== null && distributionStandardDeviation !== null
       ? Math.min(1, Math.floor(distributionMean - distributionStandardDeviation))
@@ -1065,12 +1072,246 @@ export function App() {
           </p>
         </section>
 
+        <section className="boxplot" aria-labelledby="boxplot-title">
+          <p className="eyebrow">Etapa 7 · Diagrama de caixa (boxplot)</p>
+          <h3 id="boxplot-title">
+            Como um diagrama de caixa resume a distribuição e destaca valores atípicos?
+          </h3>
+          <p className="boxplot-intro">
+            O boxplot reúne mediana, quartis, limites dos bigodes e valores
+            atípicos em uma única representação. Altere as frequências no
+            histograma da etapa 3 e observe como o diagrama se reorganiza.
+          </p>
+
+          <div className="boxplot-plot">
+            <svg viewBox="0 0 600 280" role="img" aria-labelledby="boxplot-plot-title boxplot-plot-desc">
+              <title id="boxplot-plot-title">Diagrama de caixa associado ao histograma</title>
+              <desc id="boxplot-plot-desc">
+                A caixa se estende de Q1 a Q3, com a mediana indicada por uma
+                linha rosa. Os bigodes alcançam os valores observados mais
+                extremos dentro das cercas de Tukey. Círculos fora dos bigodes
+                indicam observações atípicas. O histograma aparece abaixo.
+              </desc>
+              <text x="40" y="22" fontSize="12" fontWeight="700" fill="#244357">
+                Diagrama de caixa
+              </text>
+              {distributionBoxplot !== null && (
+                <>
+                  <line
+                    x1={frequencyVariabilityXPosition(distributionBoxplot.lowerWhisker, 1, 9)}
+                    y1="66"
+                    x2={frequencyVariabilityXPosition(distributionBoxplot.upperWhisker, 1, 9)}
+                    y2="66"
+                    stroke="#47745f"
+                    strokeWidth="2.5"
+                  />
+                  <line
+                    x1={frequencyVariabilityXPosition(distributionBoxplot.lowerWhisker, 1, 9)}
+                    y1="54"
+                    x2={frequencyVariabilityXPosition(distributionBoxplot.lowerWhisker, 1, 9)}
+                    y2="78"
+                    stroke="#47745f"
+                    strokeWidth="2.5"
+                  />
+                  <line
+                    x1={frequencyVariabilityXPosition(distributionBoxplot.upperWhisker, 1, 9)}
+                    y1="54"
+                    x2={frequencyVariabilityXPosition(distributionBoxplot.upperWhisker, 1, 9)}
+                    y2="78"
+                    stroke="#47745f"
+                    strokeWidth="2.5"
+                  />
+                  <rect
+                    x={frequencyVariabilityXPosition(distributionBoxplot.q1, 1, 9)}
+                    y="48"
+                    width={Math.max(
+                      2,
+                      frequencyVariabilityXPosition(distributionBoxplot.q3, 1, 9) -
+                        frequencyVariabilityXPosition(distributionBoxplot.q1, 1, 9),
+                    )}
+                    height="36"
+                    rx="3"
+                    fill="#eaf3ee"
+                    stroke="#2d795b"
+                    strokeWidth="2"
+                  />
+                  <line
+                    x1={frequencyVariabilityXPosition(distributionBoxplot.median, 1, 9)}
+                    y1="48"
+                    x2={frequencyVariabilityXPosition(distributionBoxplot.median, 1, 9)}
+                    y2="84"
+                    stroke="#c45b8c"
+                    strokeWidth="3"
+                  />
+                  {distributionBoxplot.outliers.map((outlier) => (
+                    <circle
+                      key={outlier.value}
+                      cx={frequencyVariabilityXPosition(outlier.value, 1, 9)}
+                      cy="66"
+                      r="5.5"
+                      fill="#b45d35"
+                      stroke="#fff"
+                      strokeWidth="1.5"
+                    >
+                      <title>
+                        {"Valor atípico " + format(outlier.value) + ": " + outlier.frequency + " observação(ões)"}
+                      </title>
+                    </circle>
+                  ))}
+                  <text
+                    x={frequencyVariabilityXPosition(distributionBoxplot.q1, 1, 9)}
+                    y="103"
+                    textAnchor="middle"
+                    fontSize="11"
+                    fill="#2d795b"
+                  >
+                    Q1
+                  </text>
+                  <text
+                    x={frequencyVariabilityXPosition(distributionBoxplot.median, 1, 9)}
+                    y="103"
+                    textAnchor="middle"
+                    fontSize="11"
+                    fill="#c45b8c"
+                  >
+                    Mediana
+                  </text>
+                  <text
+                    x={frequencyVariabilityXPosition(distributionBoxplot.q3, 1, 9)}
+                    y="103"
+                    textAnchor="middle"
+                    fontSize="11"
+                    fill="#2d795b"
+                  >
+                    Q3
+                  </text>
+                </>
+              )}
+              <text x="40" y="132" fontSize="12" fontWeight="700" fill="#244357">
+                Histograma
+              </text>
+              {frequencies.map((frequency, index) => {
+                const center = frequencyVariabilityXPosition(distributionValues[index], 1, 9);
+                const height = (frequency / maximumFrequency) * 72;
+                return (
+                  <g key={distributionValues[index]}>
+                    <rect
+                      x={center - 16}
+                      y={220 - height}
+                      width="32"
+                      height={height}
+                      rx="3"
+                      fill="#8ba99a"
+                    />
+                    <text
+                      x={center}
+                      y={Math.max(142, 214 - height)}
+                      textAnchor="middle"
+                      fontSize="10"
+                      fill="#53645a"
+                    >
+                      {frequency}
+                    </text>
+                    <text
+                      x={center}
+                      y="256"
+                      textAnchor="middle"
+                      fontSize="11"
+                      fill="#5d6b75"
+                    >
+                      {distributionValues[index]}
+                    </text>
+                  </g>
+                );
+              })}
+              <line x1="40" y1="232" x2="560" y2="232" stroke="#aab6bf" strokeWidth="1.5" />
+              {distributionBoxplot === null && (
+                <text x="300" y="70" textAnchor="middle" fontSize="12" fill="#784425">
+                  São necessárias pelo menos quatro observações para calcular o boxplot.
+                </text>
+              )}
+            </svg>
+            <div className="legend">
+              <span><i className="bar-key" /> Frequência</span>
+              <span><i className="iqr-range-key" /> Caixa: Q1 a Q3</span>
+              <span><i className="median-key" /> Mediana</span>
+              <span><i className="whisker-key" /> Bigodes</span>
+              <span><i className="outlier-key" /> Valores atípicos</span>
+            </div>
+          </div>
+
+          <div className="boxplot-results" aria-live="polite">
+            <div className="boxplot-metric">
+              <span>Primeiro quartil (Q1)</span>
+              <strong>{distributionBoxplot === null ? "—" : format(distributionBoxplot.q1)}</strong>
+            </div>
+            <div className="boxplot-metric">
+              <span>Mediana</span>
+              <strong>{distributionBoxplot === null ? "—" : format(distributionBoxplot.median)}</strong>
+            </div>
+            <div className="boxplot-metric">
+              <span>Terceiro quartil (Q3)</span>
+              <strong>{distributionBoxplot === null ? "—" : format(distributionBoxplot.q3)}</strong>
+            </div>
+            <div className="boxplot-metric">
+              <span>Intervalo interquartil</span>
+              <strong>{distributionBoxplot === null ? "—" : format(distributionBoxplot.iqr)}</strong>
+            </div>
+            <div className="boxplot-metric">
+              <span>Bigode inferior</span>
+              <strong>{distributionBoxplot === null ? "—" : format(distributionBoxplot.lowerWhisker)}</strong>
+            </div>
+            <div className="boxplot-metric">
+              <span>Bigode superior</span>
+              <strong>{distributionBoxplot === null ? "—" : format(distributionBoxplot.upperWhisker)}</strong>
+            </div>
+            <div className="boxplot-metric">
+              <span>Limite inferior (Q1 − 1,5 × IQR)</span>
+              <strong>{distributionBoxplot === null ? "—" : format(distributionBoxplot.lowerFence)}</strong>
+            </div>
+            <div className="boxplot-metric">
+              <span>Limite superior (Q3 + 1,5 × IQR)</span>
+              <strong>{distributionBoxplot === null ? "—" : format(distributionBoxplot.upperFence)}</strong>
+            </div>
+            <div className="boxplot-metric">
+              <span>Observações atípicas</span>
+              <strong>{distributionBoxplot === null ? "—" : distributionBoxplotOutlierCount}</strong>
+              <small>
+                {distributionBoxplot === null || distributionBoxplot.outliers.length === 0
+                  ? "Nenhuma"
+                  : distributionBoxplot.outliers
+                      .map((item) => format(item.value) + " (n=" + item.frequency + ")")
+                      .join(", ")}
+              </small>
+            </div>
+          </div>
+
+          <p className="boxplot-feedback">
+            A caixa vai de Q1 a Q3 e contém a mediana. Os bigodes chegam aos
+            valores observados mais extremos que permanecem dentro dos limites;
+            pontos além desses limites são representados como valores atípicos.
+          </p>
+          <p className="formula">
+            IQR = Q3 − Q1. Limite inferior = Q1 − 1,5 × IQR. Limite superior =
+            Q3 + 1,5 × IQR. Os bigodes terminam no menor e no maior valores
+            observados que permanecem dentro desses limites.
+          </p>
+          <p className="boxplot-note">
+            A descrição pública do Programa 7 apresenta caixa, mediana,
+            quartis, limites e valores atípicos, mas não especifica a regra
+            numérica dos limites. Esta implementação adota explicitamente a
+            regra de Tukey (1,5 × intervalo interquartil) e os quartis por
+            posição acumulada usados na Etapa 6. É uma decisão de implementação,
+            não uma regra atribuída ao material original.
+          </p>
+        </section>
+
       </section>
 
       <footer className="footer">
         <p>
           Referência pedagógica: Dr. Thiago F. Rangel, Curso de Estatística para
-          Pesquisa Científica, aula Medindo Tendências, Programas 1, 2, 3, 4, 5 e 6.
+          Pesquisa Científica, aula Medindo Tendências, Programas 1, 2, 3, 4, 5, 6 e 7.
           {" "}<a href="https://estat.bio.br/descrip.html" target="_blank" rel="noreferrer">
             Consultar a aula original
           </a>.

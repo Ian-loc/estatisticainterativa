@@ -2,11 +2,11 @@
 
 **Referência:** Thiago F. Rangel, Curso de Estatística para Pesquisa Científica, aula Medindo Tendências.  
 **Fonte:** https://estat.bio.br/descrip.html  
-**Estado:** seis explorações implementadas; validação pedagógica humana pendente.
+**Estado:** sete explorações implementadas; validação pedagógica humana pendente.
 
 ## Escopo da jornada
 
-A aula original organiza a investigação em medidas de centralidade, medidas de variabilidade e representação gráfica. Esta entrega cobre três explorações de centralidade e três de variabilidade: desvio padrão, comparação com quartis em observações individuais e comparação em uma distribuição de frequências. O boxplot permanece como etapa posterior.
+A aula original organiza a investigação em medidas de centralidade, medidas de variabilidade e representação gráfica. Esta entrega cobre as três explorações de centralidade, três de variabilidade e uma de representação conjunta por diagrama de caixa.
 
 ## Etapa 1 — Buscando o valor da média
 
@@ -179,6 +179,32 @@ Os quartis são localizados pelas posições mais próximas de n/4 e 3n/4, usand
 
 O Programa 6 original usa um histograma de estaturas fictícias. Esta implementação reutiliza a distribuição discreta simulada de nove valores da Etapa 3. A descrição pública do Programa 6 não especifica o algoritmo dos quartis; por isso, a implementação estende a regra de posição do Programa 5 por meio das frequências acumuladas. Essa escolha é uma decisão de implementação, não uma especificação explícita da fonte.
 
+## Etapa 7 — Diagrama de caixa (boxplot)
+
+### Pergunta
+
+Como um diagrama de caixa resume a distribuição e destaca observações atípicas?
+
+### Objetivo
+
+Interpretar mediana, quartis, limites dos bigodes e valores atípicos em uma representação unidimensional, relacionada ao histograma.
+
+### Exploração
+
+A aplicação reutiliza a distribuição de frequências editável das Etapas 3 e 6. O boxplot é atualizado quando as frequências mudam. A caixa representa Q1 a Q3, a linha interna representa a mediana, os bigodes alcançam os valores observados mais extremos dentro dos limites e os pontos fora dos limites são destacados.
+
+### Regra de limites adotada
+
+A descrição pública do Programa 7 não especifica a fórmula dos limites dos bigodes nem o critério de identificação de valores atípicos. Esta implementação adota a regra de Tukey:
+
+Limite inferior = Q1 − 1,5 × IQR
+
+Limite superior = Q3 + 1,5 × IQR
+
+Os bigodes terminam no menor e no maior valores observados que permanecem dentro desses limites. Valores além dos limites são apresentados como atípicos. Esta é uma decisão de implementação explícita, não uma regra atribuída à fonte original.
+
+Os quartis são calculados pela regra de posição acumulada da Etapa 6, também identificada como escolha de implementação.
+
 ## Critérios de aceitação
 
 - Alterar uma frequência atualiza média ponderada, mediana e total de observações.
@@ -195,6 +221,9 @@ O Programa 6 original usa um histograma de estaturas fictícias. Esta implementa
 - O intervalo interquartil é calculado como Q3 − Q1.
 - A visualização distingue a faixa média ± 1 desvio padrão, o intervalo Q1–Q3 e a mediana.
 - A Etapa 6 recalcula média, variância, desvio padrão e quartis ao alterar as frequências da Etapa 3.
+- A Etapa 7 atualiza caixa, mediana, bigodes e valores atípicos ao alterar as frequências.
+- Os limites do boxplot usam Q1 − 1,5 × IQR e Q3 + 1,5 × IQR, conforme decisão de implementação explicitada.
+- Os bigodes alcançam os valores observados mais extremos dentro dos limites; valores externos são contados e apresentados como atípicos.
 - Os cálculos ponderados usam o total de frequências como n e o divisor n na variância.
 - Os quartis da distribuição são localizados pela frequência acumulada, com método explicitado como adaptação.
 - As entradas podem ser operadas por teclado.
@@ -209,4 +238,4 @@ A comparação entre média e mediana pode ajudar a perceber a influência de va
 
 ## Adaptação e procedência
 
-A Etapa 1 adapta o conceito de média como ponto de equilíbrio descrito no Programa 1. A Etapa 2 adapta a comparação entre média e mediana e a manipulação de 15 observações descritas no Programa 2. A Etapa 3 adapta o objetivo do Programa 3, que investiga como o formato da distribuição altera média e mediana. A Etapa 4 adapta o Programa 4, que apresenta a soma dos quadrados dos desvios, divide pelo número de observações e extrai a raiz quadrada para obter o desvio padrão. A Etapa 5 adapta o Programa 5, que compara o desvio padrão com os quartis e a mediana em uma amostra de 15 observações. A Etapa 6 adapta o Programa 6, que investiga o efeito do formato de uma distribuição de frequências sobre o desvio padrão e os quartis. Código, dados iniciais, controles, visualização e textos da interface são implementação independente deste repositório; não são reutilizados executáveis, código ou imagens originais.
+A Etapa 1 adapta o conceito de média como ponto de equilíbrio descrito no Programa 1. A Etapa 2 adapta a comparação entre média e mediana e a manipulação de 15 observações descritas no Programa 2. A Etapa 3 adapta o objetivo do Programa 3, que investiga como o formato da distribuição altera média e mediana. A Etapa 4 adapta o Programa 4, que apresenta a soma dos quadrados dos desvios, divide pelo número de observações e extrai a raiz quadrada para obter o desvio padrão. A Etapa 5 adapta o Programa 5, que compara o desvio padrão com os quartis e a mediana em uma amostra de 15 observações. A Etapa 6 adapta o Programa 6, que investiga o efeito do formato de uma distribuição de frequências sobre o desvio padrão e os quartis. A Etapa 7 adapta o Programa 7, que apresenta o diagrama de caixa associado ao histograma, com mediana, quartis, limites e valores atípicos. Código, dados iniciais, controles, visualização e textos da interface são implementação independente deste repositório; não são reutilizados executáveis, código ou imagens originais.
