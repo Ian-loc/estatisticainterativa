@@ -117,6 +117,22 @@ export function App() {
       : null;
   const distributionBoxplotOutlierCount =
     distributionBoxplot?.outliers.reduce((sum, item) => sum + item.frequency, 0) ?? 0;
+  const distributionVariabilityInterpretation =
+    totalFrequency === 0
+      ? "Defina frequências positivas para comparar as medidas de dispersão e posição."
+      : distributionMean !== null && distributionMedian !== null && distributionMean > distributionMedian
+        ? "A média está acima da mediana. Esse padrão é compatível com influência de valores mais altos; confira a cauda no histograma. O desvio padrão incorpora todos os desvios quadráticos, enquanto Q1 e Q3 delimitam a metade central das observações."
+        : distributionMean !== null && distributionMedian !== null && distributionMean < distributionMedian
+          ? "A média está abaixo da mediana. Esse padrão é compatível com influência de valores mais baixos; confira a cauda no histograma. O desvio padrão incorpora todos os desvios quadráticos, enquanto Q1 e Q3 delimitam a metade central das observações."
+          : "A média e a mediana coincidem nesta configuração. Isso, isoladamente, não prova simetria. Observe o histograma e o intervalo Q1–Q3; o desvio padrão usa todos os desvios quadráticos, enquanto os quartis dependem das posições acumuladas.";
+  const boxplotInterpretation =
+    distributionBoxplot === null
+      ? "São necessárias pelo menos quatro observações para interpretar o diagrama de caixa."
+      : distributionBoxplotOutlierCount === 0
+        ? "Nesta configuração, nenhuma observação ultrapassa as cercas de Tukey. Isso significa apenas que nenhum valor cruzou este critério; não prova ausência de valores extremos."
+        : distributionBoxplotOutlierCount === 1
+          ? "Uma observação ultrapassa as cercas de Tukey. Investigue seu valor, a proveniência e o contexto de medição antes de classificá-la como erro ou considerar sua exclusão."
+          : `${distributionBoxplotOutlierCount} observações ultrapassam as cercas de Tukey. Investigue seus valores, a proveniência e o contexto de medição antes de classificá-las como erros ou considerar sua exclusão.`;
   const distributionVariabilityDomainMin =
     distributionMean !== null && distributionStandardDeviation !== null
       ? Math.min(1, Math.floor(distributionMean - distributionStandardDeviation))
@@ -354,6 +370,9 @@ export function App() {
 
         <div className="reflection">
           <h3>Etapa 1 · Buscando o valor da média</h3>
+          <div className="learning-cue">
+            <p><strong>Objetivo:</strong> identificar a média como o valor de referência que torna zero a soma dos desvios assinados.</p>
+          </div>
           <p>
             Ajuste a referência até a soma dos desvios chegar a zero. Depois,
             altere uma observação e investigue como o ponto de equilíbrio se
@@ -375,6 +394,10 @@ export function App() {
             muito distante das demais e compare o deslocamento da média e da
             mediana.
           </p>
+          <div className="learning-cue">
+            <p><strong>Objetivo:</strong> comparar a sensibilidade da média e da mediana a observações extremas.</p>
+            <p><strong>Previsão:</strong> qual medida deve se deslocar mais se o maior valor ficar muito distante dos demais?</p>
+          </div>
           <div className="comparison-metrics">
             <div className="comparison-metric">
               <span>Média</span>
@@ -405,6 +428,10 @@ export function App() {
             valores. Compare uma distribuição simétrica com distribuições que
             apresentam caudas mais longas em um dos lados.
           </p>
+          <div className="learning-cue">
+            <p><strong>Objetivo:</strong> observar como a forma da distribuição afeta a posição da média e da mediana.</p>
+            <p><strong>Previsão:</strong> se as frequências aumentarem nos valores altos, qual medida tende a se deslocar mais?</p>
+          </div>
 
           <div className="preset-buttons" role="group" aria-label="Exemplos de distribuição">
             <button
@@ -581,6 +608,10 @@ export function App() {
             elevamos cada desvio ao quadrado, calculamos a média desses
             quadrados e extraímos a raiz quadrada.
           </p>
+          <div className="learning-cue">
+            <p><strong>Objetivo:</strong> quantificar a dispersão em torno da média usando variância e desvio padrão.</p>
+            <p><strong>Previsão:</strong> por que um desvio muito grande pesa mais na soma dos quadrados?</p>
+          </div>
 
           <div className="dispersion-plot" role="region" aria-label="Gráfico de observações e faixa do desvio padrão" tabIndex={0}>
             <svg viewBox="0 0 600 224" role="img" aria-labelledby="dispersion-plot-title dispersion-plot-desc">
@@ -736,6 +767,10 @@ export function App() {
             e o terceiro quartis. Altere uma observação distante das demais e
             acompanhe o que muda em cada medida.
           </p>
+          <div className="learning-cue">
+            <p><strong>Objetivo:</strong> comparar uma medida baseada em todos os desvios com medidas baseadas em posições ordenadas.</p>
+            <p><strong>Previsão:</strong> qual medida tende a mudar menos quando apenas o valor mais extremo aumenta?</p>
+          </div>
 
           <div className="quantile-plot" role="region" aria-label="Comparação gráfica entre desvio padrão e quartis" tabIndex={0}>
             <svg viewBox="0 0 600 270" role="img" aria-labelledby="quantile-plot-title quantile-plot-desc">
@@ -926,6 +961,10 @@ export function App() {
             naquela atividade também atualizam esta comparação entre desvio
             padrão, primeiro quartil e terceiro quartil.
           </p>
+          <div className="learning-cue">
+            <p><strong>Objetivo:</strong> relacionar a forma da distribuição à variabilidade e à posição dos quartis.</p>
+            <p><strong>Previsão:</strong> o que você espera que aconteça com a média e o desvio padrão quando uma cauda se alonga?</p>
+          </div>
 
           <div className="distribution-variability-plot" role="region" aria-label="Histograma, desvio padrão e quartis da distribuição" tabIndex={0}>
             <svg viewBox="0 0 600 270" role="img" aria-labelledby="distribution-variability-plot-title distribution-variability-plot-desc">
@@ -1128,6 +1167,10 @@ export function App() {
             </div>
           </div>
 
+          <p className="distribution-variability-interpretation">
+            {distributionVariabilityInterpretation}
+          </p>
+
           {totalFrequency < 4 && (
             <p className="distribution-variability-feedback">
               São necessárias pelo menos quatro observações para calcular os
@@ -1160,6 +1203,10 @@ export function App() {
             atípicos em uma única representação. Altere as frequências no
             histograma da etapa 3 e observe como o diagrama se reorganiza.
           </p>
+          <div className="learning-cue">
+            <p><strong>Objetivo:</strong> interpretar a caixa, a mediana, os bigodes e as observações fora das cercas.</p>
+            <p><strong>Previsão:</strong> em que situação você espera que um ponto seja desenhado além de um dos bigodes?</p>
+          </div>
 
           <div className="boxplot-plot" role="region" aria-label="Diagrama de caixa associado ao histograma" tabIndex={0}>
             <svg viewBox="0 0 600 280" role="img" aria-labelledby="boxplot-plot-title boxplot-plot-desc">
@@ -1390,9 +1437,7 @@ export function App() {
           </div>
 
           <p className="boxplot-feedback">
-            A caixa vai de Q1 a Q3 e contém a mediana. Os bigodes chegam aos
-            valores observados mais extremos que permanecem dentro dos limites;
-            pontos além desses limites são representados como valores atípicos.
+            {boxplotInterpretation}
           </p>
           <p className="formula">
             IQR = Q3 − Q1. Limite inferior = Q1 − 1,5 × IQR. Limite superior =
@@ -1406,6 +1451,45 @@ export function App() {
             regra de Tukey (1,5 × intervalo interquartil) e os quartis por
             posição acumulada usados na Etapa 6. É uma decisão de implementação,
             não uma regra atribuída ao material original.
+          </p>
+        </section>
+
+                <section className="research-transfer" aria-labelledby="research-transfer-title">
+          <p className="eyebrow">Síntese · Transferência para a pesquisa</p>
+          <h3 id="research-transfer-title">Como levar essas medidas para um conjunto de dados científico?</h3>
+          <p className="research-transfer-intro">
+            As atividades usam dados simulados para isolar conceitos. Em uma
+            pesquisa real, a escolha e a interpretação das medidas dependem
+            também da variável, da unidade, do desenho amostral e da pergunta
+            científica.
+          </p>
+          <ol>
+            <li>
+              <strong>Caracterize os dados.</strong> Registre variável, unidade,
+              tamanho da amostra, escala e contexto de coleta antes de resumir
+              os resultados.
+            </li>
+            <li>
+              <strong>Examine a distribuição.</strong> Use gráficos e medidas
+              complementares; considere média e desvio padrão junto de mediana
+              e intervalo interquartil quando a assimetria ou valores extremos
+              puderem alterar a descrição.
+            </li>
+            <li>
+              <strong>Investigue valores atípicos.</strong> O boxplot sinaliza
+              observações que merecem atenção, mas não identifica
+              automaticamente erros nem justifica sua exclusão.
+            </li>
+            <li>
+              <strong>Preserve a proveniência.</strong> Antes de corrigir ou
+              excluir um valor, verifique o registro original, o método de
+              medição e o contexto ecológico que podem explicar a observação.
+            </li>
+          </ol>
+          <p className="research-transfer-note">
+            A escolha da medida deve responder à pergunta científica e às
+            características dos dados, não apenas à disponibilidade de uma
+            fórmula ou de um gráfico.
           </p>
         </section>
 

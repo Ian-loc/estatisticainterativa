@@ -187,3 +187,26 @@ test("gera capturas para inspeção visual em desktop e mobile", async ({ page }
     animations: "disabled",
   });
 });
+
+
+test("explicita objetivos e previsões nas sete atividades e transfere a interpretação para pesquisa", async ({ page }) => {
+  await expect(page.locator(".learning-cue")).toHaveCount(7);
+  await expect(page.getByRole("heading", { name: "Como levar essas medidas para um conjunto de dados científico?" })).toBeVisible();
+  await expect(page.getByText("O boxplot sinaliza", { exact: false })).toBeVisible();
+});
+
+test("a interpretação da variabilidade acompanha a assimetria da distribuição", async ({ page }) => {
+  const interpretation = page.locator(".distribution-variability-interpretation");
+  await page.getByRole("button", { name: "Cauda à direita" }).click();
+  await expect(interpretation).toContainText("média está acima da mediana");
+  await page.getByRole("button", { name: "Cauda à esquerda" }).click();
+  await expect(interpretation).toContainText("média está abaixo da mediana");
+  await page.getByRole("button", { name: "Simétrica" }).click();
+  await expect(interpretation).toContainText("coincidem");
+});
+
+test("a interpretação do boxplot não recomenda exclusão automática de valores atípicos", async ({ page }) => {
+  await page.getByRole("button", { name: "Cauda à direita" }).click();
+  await expect(page.locator(".boxplot-feedback")).toContainText("Uma observação ultrapassa");
+  await expect(page.locator(".boxplot-feedback")).toContainText("antes de classificá-la como erro ou considerar sua exclusão");
+});

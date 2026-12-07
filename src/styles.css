@@ -165,6 +165,19 @@ a:hover { color: #163f53; }
 .boxplot .formula { margin-bottom: 0; color: #566671; }
 .boxplot-note { margin-bottom: 0; padding-top: 12px; border-top: 1px solid #e1e7eb; color: #64727d; font-size: .82rem; line-height: 1.6; }
 .chart-scroll-hint { display: none; margin: 8px 0 0; color: #71808a; font-size: .72rem; line-height: 1.4; }
+.learning-cue { margin: 12px 0 18px; padding: 11px 14px; border-left: 3px solid #9db9a7; border-radius: 0 8px 8px 0; background: #f1f6f2; color: #52665b; font-size: .88rem; line-height: 1.55; }
+.learning-cue p { margin: 0; }
+.learning-cue p + p { margin-top: 6px; }
+.learning-cue strong { color: #234d3a; }
+.distribution-variability-interpretation { margin: 14px 0; padding: 12px 14px; border-left: 3px solid #4b8064; border-radius: 0 8px 8px 0; background: #eaf3ee; color: #566671; font-size: .9rem; line-height: 1.6; }
+.research-transfer { margin-top: 26px; padding: 22px; border: 1px solid #dce5e8; border-radius: 14px; background: #f7faf8; }
+.research-transfer > .eyebrow { margin-bottom: 9px; color: #47745f; }
+.research-transfer h3 { margin: 0; color: #244357; font-size: clamp(1.08rem, 2.5vw, 1.3rem); line-height: 1.4; }
+.research-transfer-intro { margin: 10px 0 14px; color: #566671; line-height: 1.65; }
+.research-transfer ol { margin: 0; padding-left: 22px; color: #566671; line-height: 1.65; }
+.research-transfer li + li { margin-top: 8px; }
+.research-transfer li strong { color: #244357; }
+.research-transfer-note { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #e1e7eb; color: #64727d; font-size: .86rem; line-height: 1.6; }
 
 .footer { padding: 20px 2px 0; color: #64727d; font-size: .83rem; line-height: 1.6; }
 .footer p { margin: 7px 0; }
@@ -187,7 +200,7 @@ a:hover { color: #163f53; }
   .journey { padding: 18px 14px; }
   .journey-topline, .section-heading { align-items: flex-start; flex-direction: column; }
   .values-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .comparison, .distribution, .dispersion, .quantiles, .distribution-variability, .boxplot { padding: 17px 14px; }
+  .comparison, .distribution, .dispersion, .quantiles, .distribution-variability, .boxplot, .research-transfer { padding: 17px 14px; }
   .comparison-metrics, .distribution-results { grid-template-columns: 1fr; }
   .dispersion-results, .quantile-results, .distribution-variability-results, .boxplot-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .distribution-variability-metric:last-child, .boxplot-metric:last-child { grid-column: 1 / -1; }

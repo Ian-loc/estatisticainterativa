@@ -23,3 +23,12 @@ Usar português claro e terminologia estatística correta. Introduzir símbolos 
 ## Avaliação
 
 O estudante deve conseguir prever, descrever e explicar o resultado de uma manipulação, reconhecer pressupostos e limites e transferir o conceito para uma pergunta de pesquisa. Completar uma atividade não é, por si só, evidência de domínio conceitual.
+
+
+## Aplicação do modelo na Jornada 01
+
+A primeira jornada deve tornar visíveis, em cada atividade, o objetivo de aprendizagem e uma previsão orientadora. A previsão é uma pergunta curta que antecede a manipulação, não um formulário obrigatório. Durante a exploração, a interface apresenta resultados recalculados e uma interpretação que distingue o padrão observado de uma conclusão que os dados não sustentam.
+
+A jornada termina com uma síntese de transferência para a pesquisa: caracterização da variável e da amostra, leitura conjunta de medidas, investigação contextual de valores atípicos e preservação da proveniência. Os valores continuam identificados como simulados; a síntese não os transforma em evidência empírica.
+
+As perguntas de previsão, os objetivos por atividade e a síntese de transferência são redação pedagógica própria desta implementação, não transcrições atribuídas à aula de referência.

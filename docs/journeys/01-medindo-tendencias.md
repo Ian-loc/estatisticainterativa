@@ -19,6 +19,10 @@ Qual valor de referência equilibra a soma dos desvios de um conjunto de observa
 
 Compreender a média aritmética como o valor de referência para o qual a soma dos desvios assinados das observações é zero.
 
+### Previsão orientadora
+
+O que acontece com a soma dos desvios quando o valor de referência aumenta ou diminui?
+
 ### Exploração
 
 O estudante altera 15 observações e move o valor de referência. A interface mostra a posição dos dados, a média e a soma dos desvios em relação à referência. A interação usa controles numéricos e deslizantes acessíveis, em vez de depender exclusivamente de arrastar elementos.
@@ -45,6 +49,10 @@ Uma observação muito distante das demais altera a média e a mediana da mesma 
 
 Comparar duas medidas de centralidade e investigar a sensibilidade da média a valores extremos.
 
+### Previsão orientadora
+
+Qual medida deve se deslocar mais se o maior valor ficar muito distante dos demais?
+
 ### Exploração
 
 A mesma amostra de 15 observações pode ser editada individualmente. A interface calcula novamente a média e a mediana e apresenta ambas no mesmo eixo. O estudante altera uma observação para um valor distante das demais e compara o deslocamento das duas medidas.
@@ -67,6 +75,10 @@ Como o formato de uma distribuição de frequências altera a posição da médi
 ### Objetivo
 
 Investigar como distribuições simétricas e assimétricas afetam as medidas de centralidade.
+
+### Previsão orientadora
+
+Se as frequências aumentarem nos valores altos, qual medida tende a se deslocar mais?
 
 ### Exploração
 
@@ -93,6 +105,10 @@ Como resumir a dispersão das observações em torno da média sem que desvios p
 ### Objetivo
 
 Compreender o desvio padrão como a raiz quadrada da média dos quadrados dos desvios em relação à média aritmética e observar sua sensibilidade a valores extremos.
+
+### Previsão orientadora
+
+Por que um desvio muito grande pesa mais na soma dos quadrados?
 
 ### Exploração
 
@@ -128,6 +144,10 @@ Qual medida é mais sensível a uma observação extrema: o desvio padrão ou os
 
 Comparar uma medida de dispersão baseada nos desvios quadráticos com medidas de posição determinadas pela ordenação das observações.
 
+### Previsão orientadora
+
+Qual medida tende a mudar menos quando apenas o valor mais extremo aumenta?
+
 ### Exploração
 
 O estudante continua a editar as mesmas 15 observações. A aplicação apresenta a faixa média ± 1 desvio padrão, os quartis inferior e superior e a mediana em uma escala comum. A alteração de uma observação extrema permite observar se o desvio padrão se desloca mais do que os quartis.
@@ -160,6 +180,10 @@ Como a forma de uma distribuição de frequências altera o desvio padrão e os 
 
 Investigar como a concentração e a assimetria das frequências afetam medidas de dispersão e posição.
 
+### Previsão orientadora
+
+O que você espera que aconteça com a média e o desvio padrão quando uma cauda se alonga?
+
 ### Exploração
 
 A aplicação reutiliza as frequências editáveis da Etapa 3. O estudante pode alternar entre distribuições simétricas e assimétricas ou editar cada frequência. A interface calcula média ponderada, variância com divisor n, desvio padrão, mediana, Q1, Q3 e intervalo interquartil, além de representar as medidas junto ao histograma.
@@ -190,6 +214,10 @@ Como um diagrama de caixa resume a distribuição e destaca observações atípi
 
 Interpretar mediana, quartis, limites dos bigodes e valores atípicos em uma representação unidimensional, relacionada ao histograma.
 
+### Previsão orientadora
+
+Em que situação você espera que um ponto seja desenhado além de um dos bigodes?
+
 ### Exploração
 
 A aplicação reutiliza a distribuição de frequências editável das Etapas 3 e 6. O boxplot é atualizado quando as frequências mudam. A caixa representa Q1 a Q3, a linha interna representa a mediana, os bigodes alcançam os valores observados mais extremos dentro dos limites e os pontos fora dos limites são destacados.
@@ -205,6 +233,14 @@ Limite superior = Q3 + 1,5 × IQR
 Os bigodes terminam no menor e no maior valores observados que permanecem dentro desses limites. Valores além dos limites são apresentados como atípicos. Esta é uma decisão de implementação explícita, não uma regra atribuída à fonte original.
 
 Os quartis são calculados pela regra de posição acumulada da Etapa 6, também identificada como escolha de implementação.
+
+## Transferência para decisões de pesquisa
+
+Os dados da jornada são simulados. Em um conjunto de dados científico, a escolha e a interpretação das medidas devem considerar variável, unidade, tamanho da amostra, escala, desenho amostral, contexto de coleta e pergunta de pesquisa.
+
+A análise deve examinar a distribuição e considerar medidas complementares quando assimetria ou valores extremos puderem alterar a descrição. O boxplot sinaliza observações que merecem investigação, mas não identifica automaticamente erros nem justifica exclusão. Qualquer correção ou exclusão deve ser sustentada por verificação do registro original, do método de medição e do contexto ecológico, preservando a proveniência.
+
+As previsões orientadoras, os objetivos por atividade e esta síntese de transferência são redação pedagógica própria da implementação; não são transcrições da aula de referência.
 
 ## Critérios de aceitação
 
@@ -228,6 +264,9 @@ Os quartis são calculados pela regra de posição acumulada da Etapa 6, também
 - Os cálculos ponderados usam o total de frequências como n e o divisor n na variância.
 - Os quartis da distribuição são localizados pela frequência acumulada, com método explicitado como adaptação.
 - As entradas podem ser operadas por teclado.
+- Cada atividade apresenta objetivo e previsão orientadora antes da manipulação.
+- As Etapas 6 e 7 apresentam interpretação dinâmica que não transforma padrões descritivos em conclusões automáticas.
+- A jornada inclui uma síntese de transferência para decisões de pesquisa, com limites para interpretação e exclusão de valores atípicos.
 
 ## Dados
 
