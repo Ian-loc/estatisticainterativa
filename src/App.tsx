@@ -1010,6 +1010,10 @@ export function App() {
               <strong>{totalFrequency}</strong>
             </div>
             <div className="distribution-variability-metric">
+              <span>Soma dos quadrados dos desvios</span>
+              <strong>{distributionSquaredDeviationSum === null ? "—" : format(distributionSquaredDeviationSum)}</strong>
+            </div>
+            <div className="distribution-variability-metric">
               <span>Média ponderada</span>
               <strong>{distributionMean === null ? "—" : format(distributionMean)}</strong>
             </div>
