@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { arithmeticMean, median, sumOfSignedDeviations } from "./statistics";
+import {
+  arithmeticMean,
+  median,
+  sumOfSignedDeviations,
+  weightedMean,
+  weightedMedian,
+} from "./statistics";
 
 const observations = [6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22];
+const bins = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const symmetricFrequencies = [1, 3, 6, 10, 14, 10, 6, 3, 1];
+const rightSkewedFrequencies = [20, 14, 10, 7, 4, 2, 1, 1, 1];
+const leftSkewedFrequencies = [1, 1, 1, 2, 4, 7, 10, 14, 20];
 
 describe("arithmeticMean", () => {
   it("calculates the mean of the demonstration values", () => {
@@ -46,6 +56,56 @@ describe("median", () => {
 
     expect(arithmeticMean(withExtremeValue)).toBeCloseTo(16.5333333333);
     expect(median(withExtremeValue)).toBe(14);
+  });
+});
+
+describe("weightedMean", () => {
+  it("returns the center of a symmetric frequency distribution", () => {
+    expect(weightedMean(bins, symmetricFrequencies)).toBe(5);
+  });
+
+  it("shifts toward the long right tail", () => {
+    expect(weightedMean(bins, rightSkewedFrequencies)).toBeCloseTo(2.7);
+  });
+
+  it("shifts toward the long left tail", () => {
+    expect(weightedMean(bins, leftSkewedFrequencies)).toBeCloseTo(7.3);
+  });
+
+  it("rejects mismatched arrays", () => {
+    expect(() => weightedMean([1, 2], [1])).toThrow(RangeError);
+  });
+
+  it("rejects negative or fractional frequencies", () => {
+    expect(() => weightedMean([1, 2], [1, -1])).toThrow(RangeError);
+    expect(() => weightedMean([1, 2], [1, 1.5])).toThrow(RangeError);
+  });
+
+  it("rejects a distribution with no observations", () => {
+    expect(() => weightedMean([1, 2], [0, 0])).toThrow(RangeError);
+  });
+});
+
+describe("weightedMedian", () => {
+  it("returns the median of an odd weighted sample", () => {
+    expect(weightedMedian([1, 3], [1, 2])).toBe(3);
+  });
+
+  it("averages the two central values of an even weighted sample", () => {
+    expect(weightedMedian([1, 3], [2, 2])).toBe(2);
+  });
+
+  it("returns the center of a symmetric frequency distribution", () => {
+    expect(weightedMedian(bins, symmetricFrequencies)).toBe(5);
+  });
+
+  it("is less affected than the mean by the right-skewed frequency pattern", () => {
+    expect(weightedMean(bins, rightSkewedFrequencies)).toBeCloseTo(2.7);
+    expect(weightedMedian(bins, rightSkewedFrequencies)).toBe(2);
+  });
+
+  it("rejects a distribution with no observations", () => {
+    expect(() => weightedMedian([1, 2], [0, 0])).toThrow(RangeError);
   });
 });
 

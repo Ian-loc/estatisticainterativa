@@ -1,7 +1,17 @@
 import { useState } from "react";
-import { arithmeticMean, median, sumOfSignedDeviations } from "./lib/statistics";
+import {
+  arithmeticMean,
+  median,
+  sumOfSignedDeviations,
+  weightedMean,
+  weightedMedian,
+} from "./lib/statistics";
 
 const initialValues = [6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22];
+const distributionValues = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const symmetricFrequencies = [1, 3, 6, 10, 14, 10, 6, 3, 1];
+const rightSkewedFrequencies = [20, 14, 10, 7, 4, 2, 1, 1, 1];
+const leftSkewedFrequencies = [1, 1, 1, 2, 4, 7, 10, 14, 20];
 
 function format(value: number): string {
   return new Intl.NumberFormat("pt-BR", {
@@ -13,9 +23,14 @@ function xPosition(value: number, domainMax: number): number {
   return 40 + (value / domainMax) * 520;
 }
 
+function distributionXPosition(value: number): number {
+  return 50 + ((value - 1) / 8) * 500;
+}
+
 export function App() {
   const [values, setValues] = useState(initialValues);
   const [reference, setReference] = useState(12);
+  const [frequencies, setFrequencies] = useState(symmetricFrequencies);
   const mean = arithmeticMean(values);
   const medianValue = median(values);
   const deviationSum = sumOfSignedDeviations(values, reference);
@@ -32,12 +47,40 @@ export function App() {
         ? "A média está acima da mediana. Examine se observações altas e distantes do grupo estão influenciando o resultado."
         : "A média está abaixo da mediana. Examine se observações baixas e distantes do grupo estão influenciando o resultado.";
 
+  const totalFrequency = frequencies.reduce((sum, frequency) => sum + frequency, 0);
+  const maximumFrequency = Math.max(1, ...frequencies);
+  const distributionMean =
+    totalFrequency > 0 ? weightedMean(distributionValues, frequencies) : null;
+  const distributionMedian =
+    totalFrequency > 0 ? weightedMedian(distributionValues, frequencies) : null;
+
+  const distributionInterpretation =
+    distributionMean === null || distributionMedian === null
+      ? "Aumente pelo menos uma frequência para calcular as medidas."
+      : Math.abs(distributionMean - distributionMedian) < 1e-9
+        ? "Média e mediana coincidem nesta configuração. Isso, isoladamente, não comprova que a distribuição seja simétrica."
+        : distributionMean > distributionMedian
+          ? "A média ficou acima da mediana. Observe se os valores altos formam uma cauda à direita e deslocam a média."
+          : "A média ficou abaixo da mediana. Observe se os valores baixos formam uma cauda à esquerda e deslocam a média.";
+
   function updateValue(index: number, nextValue: number) {
     if (!Number.isFinite(nextValue)) return;
     const bounded = Math.min(60, Math.max(0, nextValue));
     setValues((current) =>
       current.map((value, i) => (i === index ? bounded : value)),
     );
+  }
+
+  function updateFrequency(index: number, nextFrequency: number) {
+    if (!Number.isFinite(nextFrequency)) return;
+    const bounded = Math.min(30, Math.max(0, Math.round(nextFrequency)));
+    setFrequencies((current) =>
+      current.map((frequency, i) => (i === index ? bounded : frequency)),
+    );
+  }
+
+  function applyFrequencies(nextFrequencies: number[]) {
+    setFrequencies(nextFrequencies);
   }
 
   return (
@@ -244,12 +287,172 @@ export function App() {
             valores centrais.
           </p>
         </section>
+
+        <section className="distribution" aria-labelledby="distribution-title">
+          <p className="eyebrow">Etapa 3 · A média e a mediana de uma distribuição</p>
+          <h3 id="distribution-title">
+            Como o formato da distribuição altera as medidas de centralidade?
+          </h3>
+          <p className="distribution-intro">
+            Agora, em vez de editar cada observação, altere a frequência dos
+            valores. Compare uma distribuição simétrica com distribuições que
+            apresentam caudas mais longas em um dos lados.
+          </p>
+
+          <div className="preset-buttons" role="group" aria-label="Exemplos de distribuição">
+            <button type="button" onClick={() => applyFrequencies(symmetricFrequencies)}>
+              Simétrica
+            </button>
+            <button type="button" onClick={() => applyFrequencies(rightSkewedFrequencies)}>
+              Cauda à direita
+            </button>
+            <button type="button" onClick={() => applyFrequencies(leftSkewedFrequencies)}>
+              Cauda à esquerda
+            </button>
+          </div>
+
+          <div className="distribution-workspace">
+            <div className="frequency-controls">
+              <div className="section-heading">
+                <div>
+                  <h4>Frequência de cada valor</h4>
+                  <p>Altere as contagens para modificar a distribuição.</p>
+                </div>
+                <span className="count">n = {totalFrequency}</span>
+              </div>
+              <div className="frequency-grid">
+                {distributionValues.map((value, index) => {
+                  const relativeFrequency =
+                    totalFrequency > 0
+                      ? (frequencies[index] / totalFrequency) * 100
+                      : 0;
+                  return (
+                    <label className="frequency-control" key={value}>
+                      <span>Valor {value}</span>
+                      <input
+                        type="number"
+                        min="0"
+                        max="30"
+                        step="1"
+                        value={frequencies[index]}
+                        onChange={(event) =>
+                          updateFrequency(index, event.currentTarget.valueAsNumber)
+                        }
+                      />
+                      <small>{format(relativeFrequency)}%</small>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="distribution-plot">
+              <svg viewBox="0 0 600 220" role="img" aria-labelledby="distribution-plot-title distribution-plot-desc">
+                <title id="distribution-plot-title">Distribuição de frequências, média e mediana</title>
+                <desc id="distribution-plot-desc">
+                  As barras representam as frequências dos valores de um a nove.
+                  A linha azul indica a média ponderada e a linha verde tracejada
+                  indica a mediana calculada a partir das frequências.
+                </desc>
+                <line x1="50" y1="170" x2="550" y2="170" stroke="#aab6bf" strokeWidth="1.5" />
+                {frequencies.map((frequency, index) => {
+                  const height = (frequency / maximumFrequency) * 120;
+                  const center = 50 + index * 62.5;
+                  return (
+                    <g key={distributionValues[index]}>
+                      <rect
+                        x={center - 17}
+                        y={170 - height}
+                        width="34"
+                        height={height}
+                        rx="3"
+                        fill="#8ba99a"
+                      />
+                      <text
+                        x={center}
+                        y={Math.max(14, 164 - height)}
+                        textAnchor="middle"
+                        fontSize="11"
+                        fill="#53645a"
+                      >
+                        {frequency}
+                      </text>
+                      <text
+                        x={center}
+                        y="192"
+                        textAnchor="middle"
+                        fontSize="12"
+                        fill="#5d6b75"
+                      >
+                        {distributionValues[index]}
+                      </text>
+                    </g>
+                  );
+                })}
+                {distributionMedian !== null && (
+                  <line
+                    x1={distributionXPosition(distributionMedian)}
+                    y1="20"
+                    x2={distributionXPosition(distributionMedian)}
+                    y2="170"
+                    stroke="#2d795b"
+                    strokeWidth="3"
+                    strokeDasharray="6 4"
+                  />
+                )}
+                {distributionMean !== null && (
+                  <line
+                    x1={distributionXPosition(distributionMean)}
+                    y1="20"
+                    x2={distributionXPosition(distributionMean)}
+                    y2="170"
+                    stroke="#244e68"
+                    strokeWidth="3"
+                  />
+                )}
+                <text x="50" y="210" fontSize="11" fill="#71808a">Valor</text>
+              </svg>
+              <div className="legend">
+                <span><i className="bar-key" /> Frequência</span>
+                <span><i className="line mean-line" /> Média</span>
+                <span><i className="line median-line" /> Mediana</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="distribution-results" aria-live="polite">
+            <div className="distribution-metric">
+              <span>Média ponderada</span>
+              <strong>{distributionMean === null ? "—" : format(distributionMean)}</strong>
+            </div>
+            <div className="distribution-metric">
+              <span>Mediana</span>
+              <strong>{distributionMedian === null ? "—" : format(distributionMedian)}</strong>
+            </div>
+            <div className="distribution-metric">
+              <span>Total de observações</span>
+              <strong>{totalFrequency}</strong>
+            </div>
+          </div>
+          <p className="distribution-feedback">{distributionInterpretation}</p>
+          <p className="formula">
+            A média ponderada é Σ(valor × frequência) / Σfrequências. A mediana
+            é obtida pela posição central depois de considerar as frequências
+            acumuladas.
+          </p>
+          <p className="distribution-note">
+            Esta implementação usa nove valores discretos simulados para tornar
+            os cálculos transparentes. A aula original utiliza um histograma de
+            uma distribuição fictícia de estaturas; esta é uma adaptação
+            didática, não uma reprodução dos dados ou do programa original.
+          </p>
+        </section>
       </section>
 
       <footer className="footer">
         <p>
           Referência pedagógica: Dr. Thiago F. Rangel, Curso de Estatística para
-          Pesquisa Científica, aula Medindo Tendências, Programas 1 e 2.
+          Pesquisa Científica, aula Medindo Tendências, Programas 1, 2 e 3.
           {" "}<a href="https://estat.bio.br/descrip.html" target="_blank" rel="noreferrer">
             Consultar a aula original
           </a>.

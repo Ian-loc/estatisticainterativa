@@ -16,7 +16,9 @@ A página do curso declara que os vídeos são de livre uso e distribuição des
 
 ## Primeira entrega
 
-A primeira jornada implementa duas explorações de centralidade: média como ponto de equilíbrio da soma dos desvios e comparação entre média e mediana diante de observações extremas. A mesma amostra de 15 valores didáticos pode ser editada e os resultados são recalculados em tempo real.
+A primeira jornada implementa três explorações de centralidade: média como ponto de equilíbrio da soma dos desvios; comparação entre média e mediana diante de observações extremas; e efeito do formato da distribuição sobre média e mediana.
+
+As duas primeiras usam uma amostra editável de 15 valores. A terceira usa uma distribuição de frequências discreta, com dados simulados e controles independentes por valor.
 
 Os valores iniciais são simulados e não representam dados empíricos nem reproduzem os valores do programa original.
 
@@ -55,4 +57,4 @@ npm run build
 
 ## Estado
 
-Fundação e duas explorações iniciais em implementação. A aplicação ainda não está publicada. Integração à branch principal e publicação são etapas distintas e dependem de revisão e validação.
+Fundação e três explorações iniciais em implementação. A aplicação ainda não está publicada. Integração à branch principal e publicação são etapas distintas e dependem de revisão e validação.
