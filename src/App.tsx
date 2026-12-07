@@ -631,7 +631,7 @@ export function App() {
           </p>
 
           <div className="quantile-plot">
-            <svg viewBox="0 0 600 250" role="img" aria-labelledby="quantile-plot-title quantile-plot-desc">
+            <svg viewBox="0 0 600 270" role="img" aria-labelledby="quantile-plot-title quantile-plot-desc">
               <title id="quantile-plot-title">Comparação entre desvio padrão e quartis</title>
               <desc id="quantile-plot-desc">
                 Os círculos representam as observações. A linha vertical azul
@@ -639,7 +639,7 @@ export function App() {
                 menos um desvio padrão. A barra verde representa o intervalo
                 entre Q1 e Q3, e o círculo rosa marca a mediana.
               </desc>
-              <line x1="40" y1="210" x2="560" y2="210" stroke="#aab6bf" strokeWidth="1.5" />
+              <line x1="40" y1="228" x2="560" y2="228" stroke="#aab6bf" strokeWidth="1.5" />
               {values.map((value, index) => (
                 <circle
                   key={index}
@@ -672,69 +672,69 @@ export function App() {
                 Média
               </text>
               <text
-                x="300"
+                x={(dispersionXPosition(firstQuartile, dispersionDomainMin, dispersionDomainMax) + dispersionXPosition(thirdQuartile, dispersionDomainMin, dispersionDomainMax)) / 2}
                 y="126"
                 textAnchor="middle"
                 fontSize="11"
-                fill="#244e68"
+                fill="#2d795b"
               >
-                Média ± 1 DP
+                Q1 — Q3
               </text>
               <line
                 x1={dispersionXPosition(standardDeviationLower, dispersionDomainMin, dispersionDomainMax)}
-                y1="140"
+                y1="178"
                 x2={dispersionXPosition(standardDeviationUpper, dispersionDomainMin, dispersionDomainMax)}
-                y2="140"
+                y2="178"
                 stroke="#244e68"
                 strokeWidth="10"
                 strokeLinecap="round"
               />
               <line
                 x1={dispersionXPosition(standardDeviationLower, dispersionDomainMin, dispersionDomainMax)}
-                y1="140"
+                y1="178"
                 x2={dispersionXPosition(standardDeviationUpper, dispersionDomainMin, dispersionDomainMax)}
-                y2="140"
+                y2="178"
                 stroke="#fff"
                 strokeWidth="6"
                 strokeLinecap="round"
               />
               <line
                 x1={dispersionXPosition(firstQuartile, dispersionDomainMin, dispersionDomainMax)}
-                y1="178"
+                y1="140"
                 x2={dispersionXPosition(thirdQuartile, dispersionDomainMin, dispersionDomainMax)}
-                y2="178"
+                y2="140"
                 stroke="#2d795b"
                 strokeWidth="10"
                 strokeLinecap="round"
               />
               <line
                 x1={dispersionXPosition(firstQuartile, dispersionDomainMin, dispersionDomainMax)}
-                y1="178"
+                y1="140"
                 x2={dispersionXPosition(thirdQuartile, dispersionDomainMin, dispersionDomainMax)}
-                y2="178"
+                y2="140"
                 stroke="#fff"
                 strokeWidth="5"
                 strokeLinecap="round"
               />
               <line
                 x1={dispersionXPosition(firstQuartile, dispersionDomainMin, dispersionDomainMax)}
-                y1="166"
+                y1="128"
                 x2={dispersionXPosition(firstQuartile, dispersionDomainMin, dispersionDomainMax)}
-                y2="190"
+                y2="152"
                 stroke="#2d795b"
                 strokeWidth="2"
               />
               <line
                 x1={dispersionXPosition(thirdQuartile, dispersionDomainMin, dispersionDomainMax)}
-                y1="166"
+                y1="128"
                 x2={dispersionXPosition(thirdQuartile, dispersionDomainMin, dispersionDomainMax)}
-                y2="190"
+                y2="152"
                 stroke="#2d795b"
                 strokeWidth="2"
               />
               <circle
                 cx={dispersionXPosition(medianValue, dispersionDomainMin, dispersionDomainMax)}
-                cy="178"
+                cy="140"
                 r="7"
                 fill="#c45b8c"
                 stroke="#fff"
@@ -743,19 +743,19 @@ export function App() {
                 <title>{"Mediana: " + format(medianValue)}</title>
               </circle>
               <text
-                x="300"
+                x={dispersionXPosition(mean, dispersionDomainMin, dispersionDomainMax)}
                 y="202"
                 textAnchor="middle"
                 fontSize="11"
-                fill="#2d795b"
+                fill="#244e68"
               >
-                Q1 — Q3
+                Média ± 1 DP
               </text>
-              <text x="40" y="235" fontSize="12" fill="#5d6b75">{format(dispersionDomainMin)}</text>
-              <text x="300" y="235" textAnchor="middle" fontSize="12" fill="#5d6b75">
+              <text x="40" y="253" fontSize="12" fill="#5d6b75">{format(dispersionDomainMin)}</text>
+              <text x="300" y="253" textAnchor="middle" fontSize="12" fill="#5d6b75">
                 {format((dispersionDomainMin + dispersionDomainMax) / 2)}
               </text>
-              <text x="560" y="235" textAnchor="end" fontSize="12" fill="#5d6b75">{format(dispersionDomainMax)}</text>
+              <text x="560" y="253" textAnchor="end" fontSize="12" fill="#5d6b75">{format(dispersionDomainMax)}</text>
             </svg>
             <div className="legend">
               <span><i className="dot" /> Observações</span>
