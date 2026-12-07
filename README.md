@@ -16,7 +16,9 @@ A página do curso declara que os vídeos são de livre uso e distribuição des
 
 ## Primeira entrega
 
-A primeira experiência é uma implementação própria do conceito de média como ponto de equilíbrio da soma dos desvios assinados. Ela usa 15 observações didáticas editáveis e um valor de referência ajustável. Os valores iniciais são simulados e não representam dados empíricos nem reproduzem os valores do programa original.
+A primeira jornada implementa duas explorações de centralidade: média como ponto de equilíbrio da soma dos desvios e comparação entre média e mediana diante de observações extremas. A mesma amostra de 15 valores didáticos pode ser editada e os resultados são recalculados em tempo real.
+
+Os valores iniciais são simulados e não representam dados empíricos nem reproduzem os valores do programa original.
 
 ## Princípios
 
@@ -53,4 +55,4 @@ npm run build
 
 ## Estado
 
-Fundação e primeira experiência em implementação. A aplicação ainda não está publicada. Integração à branch principal e publicação são etapas distintas e dependem de revisão e validação.
+Fundação e duas explorações iniciais em implementação. A aplicação ainda não está publicada. Integração à branch principal e publicação são etapas distintas e dependem de revisão e validação.

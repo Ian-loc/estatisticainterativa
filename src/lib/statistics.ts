@@ -12,6 +12,18 @@ export function arithmeticMean(values: readonly number[]): number {
   return values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
+export function median(values: readonly number[]): number {
+  validateValues(values);
+  const ordered = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(ordered.length / 2);
+
+  if (ordered.length % 2 === 0) {
+    return (ordered[middle - 1] + ordered[middle]) / 2;
+  }
+
+  return ordered[middle];
+}
+
 export function sumOfSignedDeviations(
   values: readonly number[],
   reference: number,
