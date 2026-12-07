@@ -94,10 +94,6 @@ export function weightedStandardDeviation(
 }
 
 /**
- * Quartis por posição mais próxima em uma distribuição de frequências.
- * As posições são localizadas pela frequência acumulada.
- */
-/**
  * Resumo de boxplot ponderado.
  * Adota cercas de Tukey (1,5 × IQR) como decisão explícita desta implementação.
  */
@@ -152,6 +148,10 @@ export function weightedBoxplotSummary(
   };
 }
 
+/**
+ * Quartis por posição mais próxima em uma distribuição de frequências.
+ * As posições são localizadas pela frequência acumulada.
+ */
 export function weightedQuartilesByNearestRank(
   values: readonly number[],
   frequencies: readonly number[],
@@ -204,9 +204,6 @@ export function weightedMedian(
 }
 
 /**
- * Soma dos quadrados dos desvios em relação à média aritmética.
- */
-/**
  * Quartis pelo método de posição mais próxima (nearest rank).
  * Para n = 15: Q1 é a 4ª menor e Q3 a 4ª maior observação.
  */
@@ -228,6 +225,9 @@ export function quartilesByNearestRank(
   };
 }
 
+/**
+ * Soma dos quadrados dos desvios em relação à média aritmética.
+ */
 export function sumSquaredDeviations(values: readonly number[]): number {
   validateValues(values);
   const mean = arithmeticMean(values);

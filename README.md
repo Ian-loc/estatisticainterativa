@@ -37,7 +37,7 @@ Os valores iniciais são simulados e não representam dados empíricos nem repro
 Requer Node.js 22.12 ou superior.
 
 ~~~bash
-npm install
+npm ci
 npm run dev
 ~~~
 

@@ -2,6 +2,7 @@
 
 **Referência:** Thiago F. Rangel, Curso de Estatística para Pesquisa Científica, aula Medindo Tendências.  
 **Fonte:** https://estat.bio.br/descrip.html  
+**Consulta da fonte:** 07/12/2026  
 **Estado:** sete explorações implementadas; validação pedagógica humana pendente.
 
 ## Escopo da jornada
