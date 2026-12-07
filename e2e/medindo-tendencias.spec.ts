@@ -97,3 +97,50 @@ test("oferece nomes acessíveis para controles e descrições para gráficos", a
   );
   expect(unlabeledCharts).toBe(0);
 });
+
+
+test("gera capturas para inspeção visual em desktop e mobile", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  await page.screenshot({
+    path: testInfo.outputPath("desktop-overview.png"),
+    fullPage: false,
+    animations: "disabled",
+  });
+
+  const desktopSections = [
+    ["comparison", ".comparison"],
+    ["distribution", ".distribution"],
+    ["dispersion", ".dispersion"],
+    ["quartiles", ".quantiles"],
+    ["frequency-variability", ".distribution-variability"],
+    ["boxplot", ".boxplot"],
+  ] as const;
+  for (const [name, selector] of desktopSections) {
+    const section = page.locator(selector);
+    await section.scrollIntoViewIfNeeded();
+    await section.screenshot({
+      path: testInfo.outputPath(`desktop-${name}.png`),
+      animations: "disabled",
+    });
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.screenshot({
+    path: testInfo.outputPath("mobile-overview.png"),
+    fullPage: false,
+    animations: "disabled",
+  });
+  for (const [name, selector] of [
+    ["distribution", ".distribution"],
+    ["boxplot", ".boxplot"],
+  ] as const) {
+    const section = page.locator(selector);
+    await section.scrollIntoViewIfNeeded();
+    await section.screenshot({
+      path: testInfo.outputPath(`mobile-${name}.png`),
+      animations: "disabled",
+    });
+  }
+});
