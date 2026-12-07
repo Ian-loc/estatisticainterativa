@@ -32,17 +32,17 @@ A primeira experiência é uma implementação própria do conceito de média co
 
 Requer Node.js 22.12 ou superior.
 
-\`\`\`bash
+~~~bash
 npm install
 npm run dev
-\`\`\`
+~~~
 
 Verificações:
 
-\`\`\`bash
+~~~bash
 npm test
 npm run build
-\`\`\`
+~~~
 
 ## Documentação
 
