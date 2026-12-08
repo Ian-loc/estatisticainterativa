@@ -212,3 +212,12 @@ a:hover { color: #163f53; }
 .reference-exact { margin-top: 12px; border: 1px solid #244e68; border-radius: 8px; padding: 8px 12px; background: #fff; color: #244e68; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
 .reference-exact:hover { background: #eaf1f5; }
 .reference-precision { margin: 8px 0 0; color: #52616d; font-size: .8rem; line-height: 1.5; }
+
+/* Editores locais: estado compartilhado, sem repetir controles na tela por padrão. */
+.local-editor { margin: 14px 0 18px; padding: 12px 14px; border: 1px solid #ccd9df; border-radius: 10px; background: #fff; min-width: 0; }
+.local-editor summary { cursor: pointer; color: #244e68; font-size: .94rem; font-weight: 700; line-height: 1.5; }
+.local-editor-note { color: #52616d; font-size: .83rem; margin: 10px 0; }
+.local-editor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); gap: 10px; }
+.reset-data { display: inline-block; margin: 10px 0; border: 1px solid #aabdc7; border-radius: 8px; padding: 8px 12px; color: #244e68; background: #fff; font: inherit; font-size: .83rem; font-weight: 700; cursor: pointer; }
+.reset-data:hover { background: #eaf1f5; }
+summary:focus-visible { outline: 3px solid #d18a43; outline-offset: 3px; }

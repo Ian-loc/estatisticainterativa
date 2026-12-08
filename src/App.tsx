@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SharedEditor } from "./components/SharedEditor";
 import {
   arithmeticMean,
   median,
@@ -202,6 +203,35 @@ export function App() {
     setFrequencyDrafts(nextFrequencies.map(String));
   }
 
+  function resetObservations() {
+    setValues([...initialValues]);
+    setValueDrafts(initialValues.map(String));
+  }
+
+  function resetFrequencies() {
+    applyFrequencies([...symmetricFrequencies]);
+  }
+
+  const observationEditorProps = {
+    kind: "observations" as const,
+    drafts: valueDrafts,
+    onChange: updateValueDraft,
+    onBlur: commitValueDraft,
+    onReset: resetObservations,
+  };
+  const frequencyEditorProps = {
+    kind: "frequencies" as const,
+    drafts: frequencyDrafts,
+    onChange: updateFrequencyDraft,
+    onBlur: commitFrequencyDraft,
+    onReset: resetFrequencies,
+    presets: [
+      { label: "Aplicar exemplo simétrico", active: selectedFrequencyPreset === "symmetric", apply: () => applyFrequencies(symmetricFrequencies) },
+      { label: "Aplicar assimetria à direita", active: selectedFrequencyPreset === "right", apply: () => applyFrequencies(rightSkewedFrequencies) },
+      { label: "Aplicar assimetria à esquerda", active: selectedFrequencyPreset === "left", apply: () => applyFrequencies(leftSkewedFrequencies) },
+    ],
+  };
+
   return (
     <main className="page">
       <header className="header">
@@ -261,6 +291,7 @@ export function App() {
               ))}
             </div>
 
+            <button type="button" className="reset-data" onClick={() => { resetObservations(); setReference(12); }}>Restaurar experimento inicial</button>
             <div className="reference">
               <div className="reference-label">
                 <label htmlFor="reference">Valor de referência (c)</label>
@@ -394,7 +425,7 @@ export function App() {
             Uma observação distante altera as duas medidas da mesma forma?
           </h3>
           <p className="comparison-intro">
-            Use os mesmos 15 valores acima. Altere uma observação para um valor
+            Use os 15 valores compartilhados com a primeira atividade. Altere uma observação para um valor
             muito distante das demais e compare o deslocamento da média e da
             mediana.
           </p>
@@ -402,6 +433,7 @@ export function App() {
             <p><strong>Objetivo:</strong> comparar a sensibilidade da média e da mediana a observações extremas.</p>
             <p><strong>Previsão:</strong> qual medida deve se deslocar mais se o maior valor ficar muito distante dos demais?</p>
           </div>
+          <SharedEditor {...observationEditorProps} />
           <div className="comparison-metrics">
             <div className="comparison-metric">
               <span>Média</span>
@@ -461,6 +493,7 @@ export function App() {
             </button>
           </div>
 
+          <button type="button" className="reset-data" onClick={resetFrequencies}>Restaurar frequências iniciais</button>
           <div className="distribution-workspace">
             <div className="frequency-controls">
               <div className="section-heading">
@@ -617,6 +650,7 @@ export function App() {
             <p><strong>Previsão:</strong> por que um desvio muito grande pesa mais na soma dos quadrados?</p>
           </div>
 
+          <SharedEditor {...observationEditorProps} />
           <div className="dispersion-plot" role="region" aria-label="Gráfico de observações e faixa do desvio padrão" tabIndex={0}>
             <svg viewBox="0 0 600 224" role="img" aria-labelledby="dispersion-plot-title dispersion-plot-desc">
               <title id="dispersion-plot-title">Observações, média e faixa de um desvio padrão</title>
@@ -776,6 +810,7 @@ export function App() {
             <p><strong>Previsão:</strong> qual medida tende a mudar menos quando apenas o valor mais extremo aumenta?</p>
           </div>
 
+          <SharedEditor {...observationEditorProps} />
           <div className="quantile-plot" role="region" aria-label="Comparação gráfica entre desvio padrão e quartis" tabIndex={0}>
             <svg viewBox="0 0 600 270" role="img" aria-labelledby="quantile-plot-title quantile-plot-desc">
               <title id="quantile-plot-title">Comparação entre desvio padrão e quartis</title>
@@ -961,15 +996,16 @@ export function App() {
             Como a forma da distribuição altera a dispersão e os quartis?
           </h3>
           <p className="distribution-variability-intro">
-            Retome o gráfico de frequências da etapa 3. As frequências que você altera
-            naquela atividade também atualizam esta comparação entre desvio
-            padrão, primeiro quartil e terceiro quartil.
+            Modifique as frequências abaixo ou na etapa 3. As duas atividades
+            compartilham a mesma distribuição e atualizam desvio padrão,
+            primeiro quartil e terceiro quartil.
           </p>
           <div className="learning-cue">
             <p><strong>Objetivo:</strong> relacionar a forma da distribuição à variabilidade e à posição dos quartis.</p>
             <p><strong>Previsão:</strong> o que você espera que aconteça com a média e o desvio padrão quando uma cauda se alonga?</p>
           </div>
 
+          <SharedEditor {...frequencyEditorProps} />
           <div className="distribution-variability-plot" role="region" aria-label="Gráfico de frequências, desvio padrão e quartis da distribuição" tabIndex={0}>
             <svg viewBox="0 0 600 270" role="img" aria-labelledby="distribution-variability-plot-title distribution-variability-plot-desc">
               <title id="distribution-variability-plot-title">Gráfico de frequências com desvio padrão e quartis</title>
@@ -1178,7 +1214,7 @@ export function App() {
           {totalFrequency < 4 && (
             <p className="distribution-variability-feedback">
               São necessárias pelo menos quatro observações para calcular os
-              quartis por posição. Aumente as frequências no gráfico de frequências da etapa 3.
+              quartis por posição. Aumente as frequências no controle desta atividade.
             </p>
           )}
           <p className="formula">
@@ -1204,14 +1240,15 @@ export function App() {
           </h3>
           <p className="boxplot-intro">
             O boxplot reúne mediana, quartis, limites dos bigodes e valores
-            atípicos em uma única representação. Altere as frequências no
-            gráfico de frequências da etapa 3 e observe como o diagrama se reorganiza.
+            atípicos em uma única representação. Altere as frequências abaixo
+            e observe como o diagrama se reorganiza.
           </p>
           <div className="learning-cue">
             <p><strong>Objetivo:</strong> interpretar a caixa, a mediana, os bigodes e as observações fora das cercas.</p>
             <p><strong>Previsão:</strong> em que situação você espera que um ponto seja desenhado além de um dos bigodes?</p>
           </div>
 
+          <SharedEditor {...frequencyEditorProps} />
           <div className="boxplot-plot" role="region" aria-label="Diagrama de caixa associado ao gráfico de frequências" tabIndex={0}>
             <svg viewBox="0 0 600 280" role="img" aria-labelledby="boxplot-plot-title boxplot-plot-desc">
               <title id="boxplot-plot-title">Diagrama de caixa associado ao gráfico de frequências</title>

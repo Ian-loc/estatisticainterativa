@@ -220,3 +220,39 @@ test("permite conferir o equilíbrio exato quando a média não é múltipla de 
   const reference = await page.locator("#reference").inputValue();
   expect(Number(reference)).toBeCloseTo(211 / 15, 10);
 });
+
+
+test("sincroniza edições locais das observações e restaura o experimento", async ({ page }) => {
+  const dispersion = page.locator(".dispersion");
+  await dispersion.locator("summary").click();
+  const localValue = dispersion.getByLabel("Valor 15", { exact: true });
+  await localValue.fill("60");
+  await expect(page.locator(".values-grid").getByLabel("Valor 15")).toHaveValue("60");
+  await expect(page.locator(".comparison .comparison-metric strong").first()).toHaveText("16,53");
+  await page.locator(".quantiles summary").click();
+  await expect(page.locator(".quantiles").getByLabel("Valor 15", { exact: true })).toHaveValue("60");
+  await page.locator(".quantiles").getByRole("button", { name: "Restaurar observações iniciais" }).click();
+  await expect(localValue).toHaveValue("22");
+  await expect(page.locator(".comparison .comparison-metric strong").first()).toHaveText("14");
+  await page.locator("#reference").fill("20");
+  await page.getByRole("button", { name: "Restaurar experimento inicial" }).click();
+  await expect(page.locator("#reference")).toHaveValue("12");
+});
+
+test("sincroniza frequências, presets e restauração entre as etapas 3, 6 e 7", async ({ page }) => {
+  const boxplot = page.locator(".boxplot");
+  const variability = page.locator(".distribution-variability");
+  await boxplot.locator("summary").click();
+  await boxplot.getByRole("button", { name: "Aplicar assimetria à direita" }).click();
+  await expect(page.locator(".distribution-results .distribution-metric strong").first()).toHaveText("2,7");
+  await expect(boxplot.locator(".boxplot-metric").nth(8).locator("strong")).toHaveText("1");
+  await variability.locator("summary").click();
+  await expect(variability.getByLabel("Frequência do valor 9", { exact: true })).toHaveValue("1");
+  await variability.getByLabel("Frequência do valor 9", { exact: true }).fill("10");
+  await expect(boxplot.getByLabel("Frequência do valor 9", { exact: true })).toHaveValue("10");
+  await expect(page.locator(".distribution-results .distribution-metric strong").first()).toHaveText("3,52");
+  await variability.getByRole("button", { name: "Restaurar frequências iniciais" }).click();
+  await expect(page.locator(".distribution-results .distribution-metric strong").first()).toHaveText("5");
+  await expect(boxplot.getByLabel("Frequência do valor 9", { exact: true })).toHaveValue("1");
+  await expect(boxplot.locator(".boxplot-metric").nth(8).locator("strong")).toHaveText("0");
+});

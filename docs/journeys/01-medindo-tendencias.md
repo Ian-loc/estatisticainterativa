@@ -242,6 +242,10 @@ A análise deve examinar a distribuição e considerar medidas complementares qu
 
 As previsões orientadoras, os objetivos por atividade e esta síntese de transferência são redação pedagógica própria da implementação; não são transcrições da aula de referência.
 
+## Controles e continuidade entre atividades
+
+As etapas 1, 2, 4 e 5 compartilham as 15 observações. As etapas 3, 6 e 7 compartilham as frequências discretas. Os controles locais expansíveis permitem editar e restaurar os dados junto de cada visualização, sem retornar à etapa anterior. Restaurar o experimento inicial na etapa 1 também restabelece a referência em 12; a restauração local das observações não altera a referência. Os presets de frequência estão disponíveis nas etapas 3, 6 e 7. Nenhum cálculo ou convenção estatística é alterado por esta organização.
+
 ## Critérios de aceitação
 
 - Alterar uma frequência atualiza média ponderada, mediana e total de observações.
