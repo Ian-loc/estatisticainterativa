@@ -210,3 +210,13 @@ test("a interpretação do boxplot não recomenda exclusão automática de valor
   await expect(page.locator(".boxplot-feedback")).toContainText("Uma observação ultrapassa");
   await expect(page.locator(".boxplot-feedback")).toContainText("antes de classificá-la como erro ou considerar sua exclusão");
 });
+
+
+test("permite conferir o equilíbrio exato quando a média não é múltipla de 0,5", async ({ page }) => {
+  await page.locator(".values-grid").getByLabel("Valor 15").fill("23");
+  await page.getByRole("button", { name: "Conferir equilíbrio na média exata" }).click();
+  await expect(page.locator(".results .feedback")).toContainText("Equilíbrio encontrado");
+  await expect(page.locator(".results .metric strong").last()).toHaveText("0");
+  const reference = await page.locator("#reference").inputValue();
+  expect(Number(reference)).toBeCloseTo(211 / 15, 10);
+});

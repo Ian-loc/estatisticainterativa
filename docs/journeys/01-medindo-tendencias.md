@@ -25,7 +25,7 @@ O que acontece com a soma dos desvios quando o valor de referência aumenta ou d
 
 ### Exploração
 
-O estudante altera 15 observações e move o valor de referência. A interface mostra a posição dos dados, a média e a soma dos desvios em relação à referência. A interação usa controles numéricos e deslizantes acessíveis, em vez de depender exclusivamente de arrastar elementos.
+O estudante altera 15 observações e move o valor de referência. A interface mostra a posição dos dados, a média e a soma dos desvios em relação à referência. A interação usa controles numéricos e deslizantes acessíveis, em vez de depender exclusivamente de arrastar elementos. Após a exploração, um botão permite conferir o equilíbrio usando a média exata, inclusive quando esta não coincide com um passo fixo do controle. Os números exibidos são arredondados.
 
 ### Definição
 
@@ -186,7 +186,7 @@ O que você espera que aconteça com a média e o desvio padrão quando uma caud
 
 ### Exploração
 
-A aplicação reutiliza as frequências editáveis da Etapa 3. O estudante pode alternar entre distribuições simétricas e assimétricas ou editar cada frequência. A interface calcula média ponderada, variância com divisor n, desvio padrão, mediana, Q1, Q3 e intervalo interquartil, além de representar as medidas junto ao histograma.
+A aplicação reutiliza as frequências editáveis da Etapa 3. O estudante pode alternar entre distribuições simétricas e assimétricas ou editar cada frequência. A interface calcula média ponderada, variância com divisor n, desvio padrão, mediana, Q1, Q3 e intervalo interquartil, além de representar as medidas junto ao gráfico de frequências.
 
 ### Cálculos
 
@@ -198,7 +198,7 @@ x̄ = Σ(fᵢxᵢ) / n
 
 σ = √σ²
 
-Os quartis são localizados pelas posições mais próximas de n/4 e 3n/4, usando frequências acumuladas. A implementação exige pelo menos quatro observações para calcular quartis.
+Os quartis são localizados nas posições ⌈n/4⌉ e ⌈3n/4⌉ (arredondamento para cima, índices iniciados em 1), usando frequências acumuladas. Em dados discretos com empates, o intervalo fechado Q1–Q3 pode conter mais de 50% das observações. A implementação exige pelo menos quatro observações para calcular quartis.
 
 ### Limite da adaptação e decisão metodológica
 
@@ -212,7 +212,7 @@ Como um diagrama de caixa resume a distribuição e destaca observações atípi
 
 ### Objetivo
 
-Interpretar mediana, quartis, limites dos bigodes e valores atípicos em uma representação unidimensional, relacionada ao histograma.
+Interpretar mediana, quartis, limites dos bigodes e valores atípicos em uma representação unidimensional, relacionada ao gráfico de frequências.
 
 ### Previsão orientadora
 

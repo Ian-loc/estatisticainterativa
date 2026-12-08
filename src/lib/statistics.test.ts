@@ -278,3 +278,18 @@ describe("sumOfSignedDeviations", () => {
     expect(() => sumOfSignedDeviations(observations, Number.NaN)).toThrow(TypeError);
   });
 });
+
+
+describe("casos-limite da revisão matemática", () => {
+  it("equilibra uma média que não pertence a uma grade de passos de 0,5", () => {
+    const values = [...observations.slice(0, -1), 23];
+    expect(arithmeticMean(values)).toBeCloseTo(211 / 15, 12);
+    expect(sumOfSignedDeviations(values, arithmeticMean(values))).toBeCloseTo(0, 10);
+  });
+  it("preserva a convenção de teto para posições fracionárias", () => {
+    expect(weightedQuartilesByNearestRank([1, 2, 3, 4, 5], [1, 1, 1, 1, 1])).toEqual({ q1: 2, q3: 4 });
+  });
+  it("identifica valores atípicos mesmo quando IQR é zero por empates", () => {
+    expect(weightedBoxplotSummary([1, 5, 9], [1, 8, 1])).toMatchObject({ q1: 5, median: 5, q3: 5, iqr: 0, lowerWhisker: 5, upperWhisker: 5, outliers: [{value: 1, frequency: 1}, {value: 9, frequency: 1}] });
+  });
+});

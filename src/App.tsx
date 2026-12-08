@@ -121,10 +121,10 @@ export function App() {
     totalFrequency === 0
       ? "Defina frequências positivas para comparar as medidas de dispersão e posição."
       : distributionMean !== null && distributionMedian !== null && distributionMean > distributionMedian
-        ? "A média está acima da mediana. Esse padrão é compatível com influência de valores mais altos; confira a cauda no histograma. O desvio padrão incorpora todos os desvios quadráticos, enquanto Q1 e Q3 delimitam a metade central das observações."
+        ? "A média está acima da mediana. Esse padrão é compatível com influência de valores mais altos; confira a cauda no gráfico de frequências. O desvio padrão incorpora todos os desvios quadráticos, enquanto Q1 e Q3 representam os quantis de 25% e 75%; com valores repetidos, a proporção incluída nesse intervalo pode superar 50%."
         : distributionMean !== null && distributionMedian !== null && distributionMean < distributionMedian
-          ? "A média está abaixo da mediana. Esse padrão é compatível com influência de valores mais baixos; confira a cauda no histograma. O desvio padrão incorpora todos os desvios quadráticos, enquanto Q1 e Q3 delimitam a metade central das observações."
-          : "A média e a mediana coincidem nesta configuração. Isso, isoladamente, não prova simetria. Observe o histograma e o intervalo Q1–Q3; o desvio padrão usa todos os desvios quadráticos, enquanto os quartis dependem das posições acumuladas.";
+          ? "A média está abaixo da mediana. Esse padrão é compatível com influência de valores mais baixos; confira a cauda no gráfico de frequências. O desvio padrão incorpora todos os desvios quadráticos, enquanto Q1 e Q3 representam os quantis de 25% e 75%; com valores repetidos, a proporção incluída nesse intervalo pode superar 50%."
+          : "A média e a mediana coincidem nesta configuração. Isso, isoladamente, não prova simetria. Observe o gráfico de frequências e o intervalo Q1–Q3; o desvio padrão usa todos os desvios quadráticos, enquanto os quartis dependem das posições acumuladas.";
   const boxplotInterpretation =
     distributionBoxplot === null
       ? "São necessárias pelo menos quatro observações para interpretar o diagrama de caixa."
@@ -271,11 +271,15 @@ export function App() {
                 type="range"
                 min="0"
                 max="60"
-                step="0.5"
+                step="any"
                 value={reference}
                 onChange={(event) => setReference(Number(event.currentTarget.value))}
               />
               <div className="range-ends"><span>0</span><span>60</span></div>
+              <button type="button" className="reference-exact" onClick={() => setReference(mean)}>
+                Conferir equilíbrio na média exata
+              </button>
+              <p className="reference-precision">Explore primeiro com o controle. Depois, confira o equilíbrio exato; valores exibidos são arredondados.</p>
             </div>
 
             <div className="plot" role="region" aria-label="Gráfico das observações e medidas de centralidade" tabIndex={0}>
@@ -493,7 +497,7 @@ export function App() {
               </div>
             </div>
 
-            <div className="distribution-plot" role="region" aria-label="Histograma de frequências e medidas de centralidade" tabIndex={0}>
+            <div className="distribution-plot" role="region" aria-label="Gráfico de frequências de frequências e medidas de centralidade" tabIndex={0}>
               <svg viewBox="0 0 600 220" role="img" aria-labelledby="distribution-plot-title distribution-plot-desc">
                 <title id="distribution-plot-title">Distribuição de frequências, média e mediana</title>
                 <desc id="distribution-plot-desc">
@@ -957,7 +961,7 @@ export function App() {
             Como a forma da distribuição altera a dispersão e os quartis?
           </h3>
           <p className="distribution-variability-intro">
-            Retome o histograma da etapa 3. As frequências que você altera
+            Retome o gráfico de frequências da etapa 3. As frequências que você altera
             naquela atividade também atualizam esta comparação entre desvio
             padrão, primeiro quartil e terceiro quartil.
           </p>
@@ -966,9 +970,9 @@ export function App() {
             <p><strong>Previsão:</strong> o que você espera que aconteça com a média e o desvio padrão quando uma cauda se alonga?</p>
           </div>
 
-          <div className="distribution-variability-plot" role="region" aria-label="Histograma, desvio padrão e quartis da distribuição" tabIndex={0}>
+          <div className="distribution-variability-plot" role="region" aria-label="Gráfico de frequências, desvio padrão e quartis da distribuição" tabIndex={0}>
             <svg viewBox="0 0 600 270" role="img" aria-labelledby="distribution-variability-plot-title distribution-variability-plot-desc">
-              <title id="distribution-variability-plot-title">Histograma com desvio padrão e quartis</title>
+              <title id="distribution-variability-plot-title">Gráfico de frequências com desvio padrão e quartis</title>
               <desc id="distribution-variability-plot-desc">
                 As barras mostram as frequências dos valores discretos. A linha
                 vertical indica a média ponderada. A barra branca inferior
@@ -1174,13 +1178,13 @@ export function App() {
           {totalFrequency < 4 && (
             <p className="distribution-variability-feedback">
               São necessárias pelo menos quatro observações para calcular os
-              quartis por posição. Aumente as frequências no histograma da etapa 3.
+              quartis por posição. Aumente as frequências no gráfico de frequências da etapa 3.
             </p>
           )}
           <p className="formula">
             Variância = Σ[fᵢ(xᵢ − x̄)²] / n. Desvio padrão = √Variância.
             Os quartis são localizados pelas frequências acumuladas nas posições
-            mais próximas de n/4 e 3n/4.
+            ⌈n/4⌉ e ⌈3n/4⌉ (arredondadas para cima, contando a partir de 1).
           </p>
           <p className="distribution-variability-note">
             O Programa 6 original usa um histograma de estaturas fictícias. Esta
@@ -1201,21 +1205,21 @@ export function App() {
           <p className="boxplot-intro">
             O boxplot reúne mediana, quartis, limites dos bigodes e valores
             atípicos em uma única representação. Altere as frequências no
-            histograma da etapa 3 e observe como o diagrama se reorganiza.
+            gráfico de frequências da etapa 3 e observe como o diagrama se reorganiza.
           </p>
           <div className="learning-cue">
             <p><strong>Objetivo:</strong> interpretar a caixa, a mediana, os bigodes e as observações fora das cercas.</p>
             <p><strong>Previsão:</strong> em que situação você espera que um ponto seja desenhado além de um dos bigodes?</p>
           </div>
 
-          <div className="boxplot-plot" role="region" aria-label="Diagrama de caixa associado ao histograma" tabIndex={0}>
+          <div className="boxplot-plot" role="region" aria-label="Diagrama de caixa associado ao gráfico de frequências" tabIndex={0}>
             <svg viewBox="0 0 600 280" role="img" aria-labelledby="boxplot-plot-title boxplot-plot-desc">
-              <title id="boxplot-plot-title">Diagrama de caixa associado ao histograma</title>
+              <title id="boxplot-plot-title">Diagrama de caixa associado ao gráfico de frequências</title>
               <desc id="boxplot-plot-desc">
                 A caixa se estende de Q1 a Q3, com a mediana indicada por uma
                 linha rosa. Os bigodes alcançam os valores observados mais
                 extremos dentro das cercas de Tukey. Círculos fora dos bigodes
-                indicam observações atípicas. O histograma aparece abaixo.
+                indicam observações atípicas. O gráfico de frequências aparece abaixo.
               </desc>
               <text x="40" y="22" fontSize="12" fontWeight="700" fill="#244357">
                 Diagrama de caixa
@@ -1335,7 +1339,7 @@ export function App() {
                 </>
               )}
               <text x="40" y="132" fontSize="12" fontWeight="700" fill="#244357">
-                Histograma
+                Gráfico de frequências
               </text>
               {frequencies.map((frequency, index) => {
                 const center = frequencyVariabilityXPosition(distributionValues[index], 1, 9);

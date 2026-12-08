@@ -208,3 +208,7 @@ a:hover { color: #163f53; }
   .dispersion-range strong { text-align: left; }
   .distribution-plot { padding: 10px 6px 6px; }
 }
+
+.reference-exact { margin-top: 12px; border: 1px solid #244e68; border-radius: 8px; padding: 8px 12px; background: #fff; color: #244e68; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.reference-exact:hover { background: #eaf1f5; }
+.reference-precision { margin: 8px 0 0; color: #52616d; font-size: .8rem; line-height: 1.5; }

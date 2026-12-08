@@ -18,7 +18,7 @@ A página do curso declara que os vídeos são de livre uso e distribuição des
 
 A primeira jornada implementa sete explorações: três de centralidade, três de variabilidade e uma de representação conjunta por diagrama de caixa (boxplot).
 
-As duas primeiras usam uma amostra editável de 15 valores. A terceira usa uma distribuição de frequências discreta, com dados simulados e controles independentes por valor. A quarta reutiliza as 15 observações para calcular soma dos quadrados, variância e desvio padrão com divisor n, além de representar a faixa média ± 1 desvio padrão. A quinta compara essa faixa com Q1, mediana e Q3, usando a regra de posição especificada no Programa 5. A sexta reutiliza a distribuição de frequências da terceira atividade para comparar média, desvio padrão e quartis ponderados. A sétima associa o histograma ao boxplot, destacando quartis, mediana, bigodes e observações atípicas.
+As duas primeiras usam uma amostra editável de 15 valores. A terceira usa uma distribuição de frequências discreta, com dados simulados e controles independentes por valor. A quarta reutiliza as 15 observações para calcular soma dos quadrados, variância e desvio padrão com divisor n, além de representar a faixa média ± 1 desvio padrão. A quinta compara essa faixa com Q1, mediana e Q3, usando a regra de posição especificada no Programa 5. A sexta reutiliza a distribuição de frequências da terceira atividade para comparar média, desvio padrão e quartis ponderados. A sétima associa o gráfico de frequências discretas ao boxplot, destacando quartis, mediana, bigodes e observações atípicas.
 
 Os valores iniciais são simulados e não representam dados empíricos nem reproduzem os valores do programa original.
 
