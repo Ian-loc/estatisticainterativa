@@ -57,6 +57,12 @@ npm run test:e2e
 - Autoria e procedência: docs/SOURCES_AND_ATTRIBUTION.md
 - Especificação da primeira jornada: docs/journeys/01-medindo-tendencias.md
 
+## Publicação
+
+A aplicação é publicada automaticamente pelo GitHub Actions a partir da branch `main`.
+Acesse https://ian-loc.github.io/estatisticainterativa/ . O build estático é gerado em `dist/`.
+Em Settings → Pages, a origem deve ser GitHub Actions.
+
 ## Estado
 
 Fundação e sete explorações iniciais em implementação. A aplicação ainda não está publicada. Integração à branch principal e publicação são etapas distintas e dependem de revisão e validação.

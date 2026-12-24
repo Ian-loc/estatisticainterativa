@@ -530,7 +530,7 @@ export function App() {
               </div>
             </div>
 
-            <div className="distribution-plot" role="region" aria-label="Gráfico de frequências de frequências e medidas de centralidade" tabIndex={0}>
+            <div className="distribution-plot" role="region" aria-label="Gráfico de frequências e medidas de centralidade" tabIndex={0}>
               <svg viewBox="0 0 600 220" role="img" aria-labelledby="distribution-plot-title distribution-plot-desc">
                 <title id="distribution-plot-title">Distribuição de frequências, média e mediana</title>
                 <desc id="distribution-plot-desc">
